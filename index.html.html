@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#261c17">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23d4a574'/%3E%3Cg transform='translate(2.4 2.4) scale(.8)' fill='none' stroke='%23261c17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 3v6M7 3v6M9.5 3v6'/%3E%3Cpath d='M4.5 9q0 3 2.5 3t2.5-3'/%3E%3Cpath d='M7 12v9'/%3E%3Cellipse cx='17' cy='7.5' rx='3' ry='4.5'/%3E%3Cpath d='M17 12v9'/%3E%3C/g%3E%3C/svg%3E">
+    <title>Kantin Pojok</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: {
+                emerald: { 50:'#fbf4ec',100:'#f4e4d0',200:'#e6c9a3',300:'#d4a574',400:'#bf8250',500:'#a4653a',600:'#8a4f2a',700:'#6f3e21',800:'#57301a',900:'#432515',950:'#2a160c' },
+                teal: { 500:'#9a6b45',600:'#5e3b27' },
+                slate: { 50:'#faf6f1',100:'#f3ebe2',200:'#e6d8c8',300:'#d3bfa8',400:'#a8917c',500:'#84705f',600:'#66554a',700:'#4d3f36',800:'#382d27',900:'#261c17',950:'#170f0b' }
+            } } }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Desain token & tipografi mandiri */
+        :root {
+            --bg-app: #f6efe6;
+            --bg-card: #ffffff;
+            --text-main: #2a1a12;
+            --text-muted: #84705f;
+            --accent: #8a4f2a;
+            --accent-hover: #6f3e21;
+            --border-subtle: #e6d8c8;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-app);
+            background-image: radial-gradient(circle at 10% -10%, #ecd9c1 0, transparent 40%), radial-gradient(circle at 100% 0, #f1dfc9 0, transparent 30%);
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-extrabold {
+            font-family: 'Baloo 2', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes pulseScan {
+            0%, 100% { transform: scale(0.96); opacity: 0.85; }
+            50% { transform: scale(1.04); opacity: 0.45; }
+        }
+
+        .scan-frame-pulse {
+            animation: pulseScan 2s infinite ease-in-out;
+        }
+
+
+        /* Penyesuaian HP: cegah zoom otomatis iOS, area aman (notch/bar bawah), sentuhan nyaman */
+        html { -webkit-text-size-adjust: 100%; }
+        body { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+        header { padding-top: env(safe-area-inset-top, 0px); }
+        #floating-cart-bar { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important; }
+        button, label, select { touch-action: manipulation; }
+        @media (max-width: 639px) {
+            input, select, textarea { font-size: 16px !important; }
+            button { min-height: 40px; }
+        }
+
+        #print-sheet { display: none; }
+        @page { size: A4; margin: 10mm; }
+        .print-card { break-inside: avoid; page-break-inside: avoid; border: 2px solid #2a1a12; border-radius: 16px; padding: 4mm; text-align: center; background: #fff; }
+        .print-card .pc-badge { display: inline-block; background: #8a4f2a; color: #fff; font-weight: 700; font-size: 9pt; letter-spacing: .08em; padding: 1mm 4mm; border-radius: 999px; }
+        .print-card .pc-brand { font-size: 17pt; font-weight: 800; color: #2a1a12; margin: 1.5mm 0; }
+        .print-card .pc-brand span { color: #8a4f2a; }
+        .print-card canvas { display: block; margin: 0 auto; width: 44mm; height: 44mm; }
+        .print-card .pc-table { background: #2a1a12; color: #fff; border-radius: 10px; padding: 1.5mm 0; margin-top: 2mm; }
+        .print-card .pc-table small { display: block; font-size: 7pt; color: #d3bfa8; letter-spacing: .1em; }
+        .print-card .pc-table b { font-size: 15pt; letter-spacing: .05em; }
+        .print-card p { font-size: 8pt; color: #84705f; margin: 1.5mm 0 0; }
+
+        @media print {
+            body[data-print="all"] > *:not(#print-sheet) { display: none !important; }
+            body[data-print="all"] #print-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+            body[data-print="all"] #print-sheet, body[data-print="all"] #print-sheet * { visibility: visible; }
+            body[data-print="one"] * { visibility: hidden; }
+            body[data-print="one"] #printable-qr-card, body[data-print="one"] #printable-qr-card * { visibility: visible; }
+            body[data-print="one"] #printable-qr-card { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-24 md:pb-12">
+
+    <!-- Container Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header Utama -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <!-- Identitas Kantin Pojok -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-emerald-300 text-slate-900 p-2 rounded-xl shadow-sm flex items-center justify-center">
+                        <!-- Inline SVG Sendok & Garpu -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sendok dan garpu">
+                            <path d="M4.5 3v6M7 3v6M9.5 3v6"></path>
+                            <path d="M4.5 9q0 3 2.5 3t2.5-3"></path>
+                            <path d="M7 12v9"></path>
+                            <ellipse cx="17" cy="7.5" rx="3" ry="4.5"></ellipse>
+                            <path d="M17 12v9"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl leading-tight text-amber-50">Kantin <span class="text-emerald-300">Pojok</span> ☕</h1>
+                        <p class="text-xs text-slate-300">Pesan & Bayar Langsung dari Meja</p>
+                    </div>
+                </div>
+
+                <!-- Badge Meja Aktif di Layar Kecil -->
+                <div id="header-table-badge-mobile" class="sm:hidden hidden items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold">
+                    <span>🔒</span>
+                    <span id="mobile-table-text">Meja --</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Utama (Tampil pada Mode Kasir/Admin) -->
+            <nav id="admin-nav-tabs" class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="switchMainTab('customer')" id="tab-btn-customer" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    📱 Mode Pelanggan
+                </button>
+                <button type="button" onclick="switchMainTab('qrgen')" id="tab-btn-qrgen" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-700 shadow-sm whitespace-nowrap">
+                    🔲 QR Meja
+                </button>
+                <button type="button" onclick="switchMainTab('kitchen')" id="tab-btn-kitchen" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative whitespace-nowrap">
+                    🍳 Kasir & Dapur
+                    <span id="kitchen-badge-count" class="hidden ml-1 bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+
+            <!-- Badge Meja Terkunci di Desktop saat Scan QR (?meja=...) -->
+            <div id="desktop-locked-table-badge" class="hidden items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3.5 py-1.5 rounded-xl text-xs font-bold">
+                <span>🔒</span>
+                <span id="desktop-table-text">Meja -- Terkunci</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-5xl mx-auto px-4 pt-5">
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 1: MODE PELANGGAN                                             -->
+        <!-- ===================================================================== -->
+        <section id="view-customer" class="space-y-6">
+
+            <!-- Indikator Tahap Pemesanan -->
+            <div id="customer-stepper" class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto no-scrollbar">
+                <div class="flex items-center justify-between min-w-[460px] text-xs font-medium">
+                    <div id="step-ind-1" class="flex items-center gap-2 text-emerald-700 font-bold">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
+                        <span>Meja</span>
+                    </div>
+                    <div class="h-0.5 flex-1 bg-slate-200 mx-2"></div>
+                    <div id="step-ind-2" class="flex items-center gap-2 text-slate-400">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">2</span>
+                        <span>Pilih Menu</span>
+                    </div>
+                    <div class="h-0.5 flex-1 bg-slate-200 mx-2"></div>
+                    <div id="step-ind-3" class="flex items-center gap-2 text-slate-400">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">3</span>
+                        <span>Review & Bayar</span>
+                    </div>
+                    <div class="h-0.5 flex-1 bg-slate-200 mx-2"></div>
+                    <div id="step-ind-4" class="flex items-center gap-2 text-slate-400">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">4</span>
+                        <span>Status Pesanan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAHAP 1: PILIH / SCAN MEJA (Jika belum ada ?meja=...) -->
+            <div id="stage-scan" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 max-w-2xl mx-auto space-y-6">
+                <div class="text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">
+                        🍽️ Selamat Datang di Kantin Pojok
+                    </span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-1.5">Scan QR di mejamu, yuk! 📲</h2>
+                    <p class="text-sm text-slate-500">Gunakan kamera langsung, unggah gambar/screenshot QR, atau pilih nomor meja jika kamera tidak tersedia.</p>
+                </div>
+
+                <!-- Kontrol Kamera Langsung & Unggah Gambar QR -->
+                <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 space-y-4 border border-slate-800">
+                    <div class="relative w-full aspect-[4/3] max-h-80 mx-auto bg-slate-950 rounded-2xl overflow-hidden flex flex-col items-center justify-center border border-slate-800">
+                        <video id="qr-camera-video" class="w-full h-full object-cover hidden" playsinline muted autoplay></video>
+                        <canvas id="qr-scan-work-canvas" class="hidden"></canvas>
+
+                        <!-- Overlay Bidikan Kamera -->
+                        <div id="qr-camera-reticle" class="hidden absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
+                            <div class="w-48 h-48 sm:w-56 sm:h-56 border-2 border-emerald-400 rounded-2xl scan-frame-pulse shadow-[0_0_0_999px_rgba(2,6,23,0.45)]"></div>
+                            <span class="mt-3 text-xs font-semibold bg-slate-950/80 text-emerald-300 px-3 py-1 rounded-full">Arahkan ke QR Meja Kantin Pojok</span>
+                        </div>
+
+                        <!-- Placeholder Saat Kamera Off -->
+                        <div id="qr-camera-placeholder" class="text-center px-4 py-6">
+                            <span class="text-4xl block mb-2">📷</span>
+                            <p id="qr-scanner-status-text" class="text-sm font-semibold text-slate-200">Kamera belum aktif</p>
+                            <p class="text-xs text-slate-400 mt-1">Tekan <strong>Aktifkan Kamera</strong> untuk memindai QR Code meja secara langsung.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" id="btn-start-camera" onclick="startCameraScanner()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+                            ▶ Aktifkan Kamera
+                        </button>
+                        <button type="button" id="btn-switch-camera" onclick="switchCameraFacing()" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs sm:text-sm border border-slate-700 transition-colors">
+                            🔄 Ganti Kamera
+                        </button>
+                        <button type="button" id="btn-stop-camera" onclick="stopCameraScanner()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm transition-colors">
+                            ⏹ Matikan Kamera
+                        </button>
+
+                        <label for="qr-image-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+                            🖼️ Pilih / Unggah Gambar QR
+                        </label>
+                        <input type="file" id="qr-image-file-input" accept="image/*" onchange="handleQRImageUpload(event)" class="hidden">
+                    </div>
+
+                    <p id="qr-scan-feedback" class="text-center text-xs text-emerald-300 min-h-[1rem]"></p>
+                </div>
+
+                <!-- Fallback Pilih Nomor Meja -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <label for="select-table-manual" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Atau Pilih Nomor Meja:</label>
+                        <span class="text-[11px] text-slate-500">Digunakan jika kamera tidak diizinkan/tersedia</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <select id="select-table-manual" class="flex-1 bg-white border border-slate-300 text-slate-800 text-sm rounded-xl px-3.5 py-2.5 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                        <button type="button" onclick="confirmManualTable()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition-all whitespace-nowrap">
+                            Mulai Pesan →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAHAP 2: MENU DIGITAL & KERANJANG -->
+            <div id="stage-menu" class="hidden space-y-5">
+                <!-- Banner Nomor Meja Aktif -->
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 sm:p-5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/20 p-2.5 rounded-xl text-xl font-bold">
+                            🪑
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="table-status-tag" class="text-xs uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md font-semibold">Meja Terkunci</span>
+                                <h2 id="active-table-heading" class="text-lg sm:text-xl font-bold">Meja 01</h2>
+                            </div>
+                            <p class="text-xs sm:text-sm text-emerald-50">Perut lapar? 🤤 Pilih menu favoritmu, tambahkan catatan kalau mau request 😎</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-unlock-table" onclick="resetToTableSelection()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-2 rounded-xl font-medium transition-colors">
+                        Ganti Meja
+                    </button>
+                </div>
+
+                <!-- Filter Kategori & Pencarian -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm whitespace-nowrap">Semua</button>
+                        <button type="button" onclick="filterCategory('makanan')" data-cat="makanan" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap">🍛 Makanan</button>
+                        <button type="button" onclick="filterCategory('minuman')" data-cat="minuman" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap">🥤 Minuman</button>
+                    </div>
+                    <div class="sm:w-64">
+                        <input type="text" id="search-menu-input" oninput="renderMenuGrid()" placeholder="Cari menu..." class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Grid Menu -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Floating Cart Bar -->
+                <div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40">
+                    <button type="button" onclick="goToReviewStage()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-2xl shadow-xl flex items-center justify-between transition-all border border-slate-700">
+                        <div class="flex items-center gap-3">
+                            <div id="cart-badge-qty" class="bg-emerald-500 text-slate-950 font-extrabold w-9 h-9 rounded-xl flex items-center justify-center text-sm">0</div>
+                            <div class="text-left">
+                                <p class="text-xs text-slate-300">Keranjang <span id="cart-table-label">Meja 01</span></p>
+                                <p id="cart-badge-total" class="font-bold text-base">Rp 0</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-emerald-600 px-4 py-2 rounded-xl font-semibold text-sm">
+                            <span>Cek Pesanan 🛒</span>
+                            <span>→</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAHAP 3: REVIEW PESANAN & KONFIRMASI -->
+            <div id="stage-review" class="hidden max-w-2xl mx-auto space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Konfirmasi Pesanan</span>
+                            <h2 class="text-xl font-bold text-slate-900">Cek dulu, jangan sampai salah pesan 🧐</h2>
+                        </div>
+                        <span id="review-table-badge" class="bg-slate-100 text-slate-800 font-bold text-xs px-3 py-1.5 rounded-xl border border-slate-200">Meja 01</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="customer-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Pemesan (Opsional)</label>
+                        <input type="text" id="customer-name-input" placeholder="Contoh: Rina" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <div id="review-items-list" class="divide-y divide-slate-100 mb-5"></div>
+
+                    <div class="mb-5">
+                        <label for="order-note-input" class="block text-xs font-semibold text-slate-600 mb-1.5">📝 Catatan untuk Dapur (Opsional)</label>
+                        <textarea id="order-note-input" rows="2" maxlength="200" placeholder="Contoh: jangan pakai micin, sambal dipisah 🌶️" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <button type="button" onclick="addNoteChip('Tanpa micin')" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">🚫 Tanpa micin</button>
+                            <button type="button" onclick="addNoteChip('Tidak pedas')" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">🌶️ Tidak pedas</button>
+                            <button type="button" onclick="addNoteChip('Sambal dipisah')" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">🥫 Sambal dipisah</button>
+                            <button type="button" onclick="addNoteChip('Tanpa bawang goreng')" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">🧅 Tanpa bawang goreng</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-sm mb-6">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal</span>
+                            <span id="review-subtotal" class="font-medium">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Layanan & PPN (10%)</span>
+                            <span id="review-tax" class="font-medium">Rp 0</span>
+                        </div>
+                        <div class="border-t border-slate-200 pt-2 flex justify-between text-base font-bold text-slate-900">
+                            <span>Total Tagihan</span>
+                            <span id="review-grand-total" class="text-emerald-600">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-sm text-amber-950 mb-1">Sudah pas belum nih? 🤔</h3>
+                        <p class="text-xs text-amber-800 mb-4">Pastikan item, jumlah, dan catatan sudah sesuai sebelum lanjut ke metode pembayaran.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="setCustomerStage('menu')" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm">
+                                ← Eh, tunggu dulu ✋
+                            </button>
+                            <button type="button" onclick="goToPaymentStage()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm">
+                                Sip, lanjut bayar! 💳
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAHAP 4: PILIH METODE PEMBAYARAN (JALUR A & JALUR B) -->
+            <div id="stage-payment" class="hidden max-w-2xl mx-auto space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <button type="button" onclick="setCustomerStage('review')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 mb-4 inline-block">
+                        ← Kembali ke Review Pesanan
+                    </button>
+
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Metode Pembayaran</h2>
+                            <p class="text-xs text-slate-500">Total Bayar: <strong id="payment-total-label" class="text-emerald-600 text-sm">Rp 0</strong></p>
+                        </div>
+                        <span id="payment-table-badge" class="bg-emerald-50 text-emerald-700 font-bold text-xs px-3 py-1.5 rounded-xl border border-emerald-200">Meja 01</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                        <!-- Jalur A: Transfer / QRIS -->
+                        <button type="button" onclick="choosePaymentMethod('transfer')" id="btn-method-transfer" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 transition-all bg-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 inline-block mb-2">Jalur A • Langsung Lunas</span>
+                            <h3 class="font-bold text-slate-900 text-base">Transfer / QRIS</h3>
+                            <p class="text-xs text-slate-500 mt-1">Bayar via QRIS atau transfer bank Kantin Pojok, lalu kirim pesanan lunas ke dapur.</p>
+                        </button>
+
+                        <!-- Jalur B: Bayar di Kasir -->
+                        <button type="button" onclick="choosePaymentMethod('cashier')" id="btn-method-cashier" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 transition-all bg-white">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800 inline-block mb-2">Jalur B • Bayar di Kasir</span>
+                            <h3 class="font-bold text-slate-900 text-base">Bayar di Kasir</h3>
+                            <p class="text-xs text-slate-500 mt-1">Terbitkan kode pesanan terlebih dahulu, lalu bayar tunai/non-tunai di kasir.</p>
+                        </button>
+                    </div>
+
+                    <!-- Detail Jalur A -->
+                    <div id="panel-method-transfer" class="hidden border-t border-slate-100 pt-5 space-y-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-center">
+                            <span class="inline-block text-xs font-bold bg-emerald-600 text-white px-3 py-1 rounded-full mb-3">QRIS & Rekening Kantin Pojok</span>
+
+                            <!-- QRIS Canvas Standar Mandiri -->
+                            <div class="bg-white p-3 rounded-2xl border border-slate-200 inline-block shadow-sm mb-3">
+                                <canvas id="qris-payment-canvas" width="180" height="180" class="block mx-auto"></canvas>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mb-1">Rekening BCA a.n. <strong>Kantin Pojok</strong>:</p>
+                            <div class="flex items-center justify-center gap-2 mb-3">
+                                <code id="kantin-rekening-text" class="bg-white border border-slate-300 px-3 py-1.5 rounded-lg font-mono font-bold text-sm text-slate-800">88012026009182</code>
+                                <button type="button" onclick="copyTextValue(document.getElementById('kantin-rekening-text').textContent, 'Nomor rekening disalin!')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-lg text-xs font-semibold text-slate-700">
+                                    Salin
+                                </button>
+                            </div>
+
+                            <div class="bg-white border border-emerald-200 rounded-xl p-3 max-w-xs mx-auto mb-3">
+                                <p class="text-[11px] text-slate-500">Nominal Pas:</p>
+                                <p id="transfer-exact-nominal" class="text-lg font-extrabold text-emerald-600">Rp 0</p>
+                            </div>
+
+                            <div class="max-w-sm mx-auto text-left">
+                                <label for="transfer-proof-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Pengirim / No. Bukti Transfer</label>
+                                <input type="text" id="transfer-proof-input" placeholder="Contoh: Budi - Ref 901234" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="cancelTransferAndSwitchMethod()" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm">
+                                Batal / Ganti ke Bayar di Kasir
+                            </button>
+                            <button type="button" onclick="submitPaidTransferOrder()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm">
+                                ✓ Konfirmasi Sudah Transfer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detail Jalur B -->
+                    <div id="panel-method-cashier" class="hidden border-t border-slate-100 pt-5 space-y-4">
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5">
+                            <h4 class="font-bold text-amber-950 text-sm mb-1">Bayar di Kasir Kantin Pojok</h4>
+                            <p class="text-xs text-amber-800 leading-relaxed">Sistem akan membuat kode pesanan dengan status <strong>Menunggu Pembayaran Kasir</strong>. Tunjukkan kode tersebut di kasir untuk menyelesaikan pembayaran.</p>
+                        </div>
+                        <button type="button" onclick="submitCashierPendingOrder()" class="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm">
+                            Buat Kode Pesanan & Bayar di Kasir →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAHAP 5: STATUS PESANAN PELANGGAN -->
+            <div id="stage-tracking" class="hidden max-w-2xl mx-auto space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                    <div class="text-center border-b border-slate-100 pb-5 mb-6">
+                        <span id="track-status-pill" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-2">
+                            Menunggu Pembayaran Kasir
+                        </span>
+                        <p class="text-xs text-slate-500">Kode Pesanan</p>
+                        <h2 id="track-order-id" class="text-3xl font-extrabold tracking-tight text-slate-900 my-1">KP-0000</h2>
+                        <div class="my-3 inline-flex items-center gap-3 bg-slate-900 text-white rounded-2xl px-5 py-2.5">
+                            <span class="text-xs text-slate-300">Nomor antrean</span>
+                            <span id="track-queue-no" class="text-2xl font-extrabold tracking-wide">#000</span>
+                        </div>
+                        <p id="track-queue-info" class="text-sm font-semibold text-slate-700 mb-2"></p>
+                        <p id="track-return-hint" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 inline-block"></p>
+                        <p class="text-xs font-medium text-slate-600">
+                            <span id="track-table-text">Meja 01</span> • <strong id="track-payment-text">Bayar di Kasir</strong>
+                        </p>
+                    </div>
+
+                    <div id="track-cashier-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 text-xs text-amber-900">
+                        <strong>💸 Yuk bayar di kasir:</strong> Sebutkan kode <strong id="track-code-inline">KP-0000</strong> dan bayar sebesar <strong id="track-cashier-total">Rp 0</strong>. Status akan otomatis berubah setelah dikonfirmasi kasir.
+                    </div>
+
+                    <!-- Progres Status -->
+                    <div class="space-y-3 mb-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Progres Pesanan</h3>
+                        <div id="track-steps-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+                    </div>
+
+                    <!-- Ringkasan Item -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-slate-600">Rincian Pesanan:</h4>
+                            <span id="track-batch-info" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">1 Ronde Pesanan</span>
+                        </div>
+                        <div id="track-items-list" class="space-y-2 text-xs text-slate-700"></div>
+                        <p id="track-note" class="hidden mt-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 text-xs font-semibold whitespace-pre-line"></p>
+                        <div class="border-t border-slate-200 mt-3 pt-2.5 flex justify-between font-bold text-sm text-slate-900">
+                            <span>Total</span>
+                            <span id="track-grand-total" class="text-emerald-600">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" id="track-more-btn" onclick="orderMoreSameTable()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">
+                            + Mau nambah lagi? 😏
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 2: MANAJEMEN QR CODE MEJA (01 - 12 + KUSTOM)                   -->
+        <!-- ===================================================================== -->
+        <section id="view-qrgen" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Manajemen QR Meja Kantin Pojok</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">QR Code Meja Siap Cetak</h2>
+                    <p class="text-sm text-slate-500 mt-1">Setiap meja punya QR sendiri. Saat dipindai, pelanggan langsung masuk ke menu dengan nomor meja terkunci.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6 items-start">
+                    <div class="md:col-span-6 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div>
+                            <label id="qr-table-count-label" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Daftar Meja</label>
+                            <div id="qr-preset-buttons" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2.5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Atur Jumlah Meja</p>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-table-input" maxlength="12" placeholder="Meja baru (kosong = nomor berikutnya)" onkeydown="if(event.key==='Enter'){event.preventDefault();addTable();}" class="flex-1 min-w-0 bg-white border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="button" onclick="addTable()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-sm">+ Tambah</button>
+                            </div>
+                            <button type="button" id="btn-remove-table" onclick="removeSelectedTable()" class="w-full py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold text-xs">🗑️ Hapus Meja Terpilih</button>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Pilih meja pada daftar di atas, lalu hapus bila tidak dipakai lagi. Meja yang masih punya pesanan aktif tidak bisa dihapus.</p>
+                        </div>
+
+                        <p class="text-xs text-slate-500 leading-relaxed">Cetak semua QR sekaligus, potong per kartu, lalu tempel di meja. Buka halaman ini dari alamat final yang dipakai pelanggan sebelum mencetak, karena QR menyimpan alamat tersebut.</p>
+                        <button type="button" onclick="printTableCards('all')" class="w-full py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm"><span id="btn-print-all-label">🖨️ Cetak Semua QR Meja</span></button>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button type="button" onclick="openSelectedTableAsCustomer()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm">
+                                Buka Menu Meja
+                            </button>
+                            <button type="button" onclick="downloadTableQRPng()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm">
+                                Unduh Kartu PNG
+                            </button>
+                            <button type="button" onclick="printTableCards('one')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs">
+                                Cetak Meja Ini
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu QR Siap Cetak -->
+                    <div class="md:col-span-6 flex justify-center">
+                        <div id="printable-qr-card" class="bg-white border-2 border-slate-900 rounded-3xl p-6 w-72 text-center shadow-md">
+                            <span class="bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-widest py-1 px-3.5 rounded-full inline-block mb-3">
+                                Scan & Pesan
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-slate-900">Kantin <span class="text-emerald-600">Pojok</span></h3>
+                            <p class="text-xs text-slate-500 mb-4">Pemesanan Mandiri di Meja</p>
+
+                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 inline-flex items-center justify-center mx-auto mb-4">
+                                <canvas id="table-qr-canvas" width="210" height="210" class="block"></canvas>
+                            </div>
+
+                            <div class="bg-slate-900 text-white py-2.5 px-4 rounded-2xl">
+                                <p class="text-[10px] uppercase tracking-widest text-slate-400">Nomor Meja</p>
+                                <p id="qr-card-table-title" class="text-xl font-extrabold tracking-wide">MEJA 01</p>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 3: PANEL KASIR & DAPUR                                         -->
+        <!-- ===================================================================== -->
+        <section id="view-kitchen" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Operasional Kantin Pojok</span>
+                    <h2 class="text-xl font-bold text-slate-900">Panel Kasir & Dapur</h2>
+                    <p class="text-xs text-slate-500">Konfirmasi pembayaran kasir dan perbarui status pesanan secara real-time.</p>
+                </div>
+                <button type="button" onclick="clearFinishedOrders()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                    Bersihkan Pesanan Selesai
+                </button>
+            </div>
+
+            <div id="queue-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Antrean Kasir -->
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-bold text-sm text-slate-800">💵 Kasir: Menunggu Pembayaran</h3>
+                        <span id="count-cashier-queue" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="cashier-queue-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Antrean Dapur & Pengantaran -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-bold text-sm text-slate-800">🍳 Antrean Dapur (yang pesan duluan dilayani duluan)</h3>
+                        <span id="count-kitchen-queue" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="kitchen-queue-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-10 pb-6 text-center text-xs text-slate-400">
+        <p class="text-sm font-semibold text-slate-500">Dari pojok kecil, rasa yang bikin kangen. 🍛</p>
+        <p class="mt-1 text-xs text-slate-400">Makan enak, hati senang, perut kenyang. Terima kasih sudah mampir! 💛</p>
+        <p class="mt-3">© 2026 Kantin Pojok • Sistem Pemesanan QR Meja</p>
+        <div id="footer-staff-access" class="hidden mt-2">
+            <button type="button" onclick="openStaffConsole()" class="text-[11px] text-slate-500 hover:text-slate-700 underline">
+                Akses Kasir & QR Meja
+            </button>
+        </div>
+    </footer>
+
+    <div id="print-sheet" aria-hidden="true"></div>
+
+    <script>
+        'use strict';
+
+        // =====================================================================
+        // 1. DATA MENU KANTIN POJOK
+        // =====================================================================
+        // Ikon gambar khusus (SVG) untuk menu yang tidak punya emoji yang pas
+        const ICON_MENDOAN = '<svg viewBox="0 0 48 48" style="width:1.7em;height:1.7em;display:inline-block;vertical-align:-0.3em" role="img" aria-label="Mendoan"><g transform="rotate(-14 24 24)"><rect x="6" y="11" width="30" height="22" rx="6" fill="#c98a28"/></g><g transform="rotate(9 26 26)"><rect x="10" y="14" width="30" height="22" rx="6" fill="#e9b04a" stroke="#b9731a" stroke-width="1.6"/><path d="M16 20q4-3 8 0t8 0" stroke="#f6d27f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 29q4 3 8 0t8 0" stroke="#c98a28" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="25" rx="2.2" ry="1.1" fill="#4f8a3a"/><ellipse cx="29" cy="23" rx="2" ry="1" fill="#4f8a3a" transform="rotate(30 29 23)"/><ellipse cx="33" cy="30" rx="2" ry="1" fill="#4f8a3a"/></g><path d="M30 42q6-3 12-1" stroke="#3f9a3b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
+        const ICON_ESTEH = '<svg viewBox="0 0 48 48" style="width:1.7em;height:1.7em;display:inline-block;vertical-align:-0.3em" role="img" aria-label="Es teh"><path d="M13 15h22l-2.6 27q-.3 3-3 3H18.6q-2.7 0-3-3z" fill="#c9741f"/><rect x="16" y="17" width="8" height="8" rx="2" fill="#fff" opacity=".7" transform="rotate(-12 20 21)"/><rect x="25" y="23" width="8" height="8" rx="2" fill="#fff" opacity=".7" transform="rotate(8 29 27)"/><rect x="18" y="31" width="8" height="8" rx="2" fill="#fff" opacity=".7" transform="rotate(10 22 35)"/><path d="M31 3L25 33" stroke="#e2574c" stroke-width="3" stroke-linecap="round"/><path d="M12 10h24l-3 32q-.3 3-3 3H18q-2.7 0-3-3z" fill="#fff" fill-opacity=".25" stroke="#6f4a2a" stroke-width="2" stroke-linejoin="round"/><path d="M17 14l2 24" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><circle cx="37" cy="10" r="5" fill="#f6d44a" stroke="#e0b21c" stroke-width="1.5"/><path d="M37 5v10M32 10h10" stroke="#fff3b0" stroke-width="1"/></svg>';
+
+        // Setiap menu punya satu atau lebih pilihan (options) dengan harga masing-masing.
+        const MENU_DATA = [
+            { id: 'm1', category: 'makanan', emoji: '🍗', name: 'Ayam Katsu',
+              desc: 'Ayam katsu garing di luar, juicy di dalam. Sekali gigit langsung nagih! 😋',
+              pilihan: 'Pilih paket dengan es teh manis atau ayam saja.',
+              options: [ { label: '+ Es Teh Manis', price: 15000 }, { label: 'Ayam saja', price: 12000 } ] },
+            { id: 'm2', category: 'makanan', emoji: '🍗', name: 'Ayam Bakar',
+              desc: 'Ayam bakar harum menggoda, pas banget buat yang lagi lapar berat. 🔥',
+              pilihan: 'Pilih paket dengan es teh manis atau ayam saja.',
+              options: [ { label: '+ Es Teh Manis', price: 15000 }, { label: 'Ayam saja', price: 12000 } ] },
+            { id: 'm3', category: 'makanan', emoji: '🍗', name: 'Ayam Kremes',
+              desc: 'Ayam kremes dengan kremesan renyah, gurihnya bikin nambah terus! 🍗',
+              pilihan: 'Pilih paket dengan es teh atau ayam saja.',
+              options: [ { label: '+ Es Teh', price: 15000 }, { label: 'Ayam saja', price: 12000 } ] },
+            { id: 'm4', category: 'makanan', emoji: '🍛', name: 'Nasi Goreng',
+              desc: 'Nasi goreng andalan yang simpel tapi bikin kenyang dan bahagia. 🍛',
+              options: [ { label: '', price: 13000 } ] },
+            { id: 'm5', category: 'makanan', emoji: '🍜', name: 'Mie Goreng',
+              desc: 'Mie goreng gurih teman santai, tambah telur makin mantap! 🍳',
+              pilihan: 'Pilih dengan telur atau mie saja.',
+              options: [ { label: '+ Telur', price: 10000 }, { label: 'Mie saja', price: 7000 } ] },
+            { id: 'm6', category: 'makanan', emoji: '🍲', name: 'Mie Kuah',
+              desc: 'Mie kuah hangat yang menenangkan, cocok disantap kapan saja. 🍜',
+              pilihan: 'Pilih dengan telur atau mie saja.',
+              options: [ { label: '+ Telur', price: 11000 }, { label: 'Mie saja', price: 8000 } ] },
+            { id: 'm7', category: 'makanan', emoji: ICON_MENDOAN, name: 'Mendoan',
+              desc: 'Mendoan hangat isi 5, renyah di pinggir dan lembut di dalam. Teman ngobrol yang pas! 😍',
+              options: [ { label: '', price: 10000 } ] },
+
+            { id: 'd1', category: 'minuman', emoji: ICON_ESTEH, name: 'Es Teh',
+              desc: 'Segar dan dingin, penghilang haus favorit semua orang. 🧊',
+              pilihan: 'Pilih manis atau tawar.',
+              options: [ { label: 'Manis', price: 3000 }, { label: 'Tawar', price: 2000 } ] },
+            { id: 'd2', category: 'minuman', emoji: '🍵', name: 'Teh Anget',
+              desc: 'Teh hangat yang menenangkan, pas untuk menemani istirahat. 🍵',
+              pilihan: 'Pilih manis atau tawar.',
+              options: [ { label: 'Manis', price: 3000 }, { label: 'Tawar', price: 2000 } ] },
+            { id: 'd3', category: 'minuman', emoji: '☕', name: 'Good Day',
+              desc: 'Minuman favorit, pilih rasa cappuccino, mocca, atau chocolate sesukamu! ☕',
+              pilihan: 'Pilih rasa cappuccino, mocca, atau chocolate.',
+              options: [ { label: 'Cappuccino', price: 5000 }, { label: 'Mocca', price: 5000 }, { label: 'Chocolate', price: 5000 } ] },
+            { id: 'd4', category: 'minuman', emoji: '☕', name: 'Kopi',
+              desc: 'Kopi penambah semangat, siap menemani kamu tetap fokus. ☕',
+              options: [ { label: '', price: 5000 } ] },
+            { id: 'd5', category: 'minuman', emoji: '🍹', name: 'Tea Jus',
+              desc: 'Teh segar pilihan rasa, murah meriah tapi seger banget! 🍹',
+              pilihan: 'Pilih gula batu, melati, atau lemon.',
+              options: [ { label: 'Gula Batu', price: 3000 }, { label: 'Melati', price: 3000 }, { label: 'Lemon', price: 3000 } ] }
+        ];
+
+        // Daftar datar semua pilihan yang bisa dibeli (id keranjang = id menu + nomor pilihan)
+        const MENU_FLAT = [];
+        MENU_DATA.forEach(item => item.options.forEach((opt, i) => {
+            opt.id = `${item.id}.${i}`;
+            MENU_FLAT.push({
+                id: opt.id,
+                name: opt.label ? `${item.name} (${opt.label})` : item.name,
+                category: item.category,
+                emoji: item.emoji,
+                price: opt.price
+            });
+        }));
+
+        const STORAGE_KEY = 'kantin_pojok_orders_v2';
+        const QUEUE_KEY = 'kantin_pojok_queue_counter_v1';
+
+        // Nomor antrean berurutan, mulai dari 1 setiap hari
+        function nextQueueNumber() {
+            const today = new Date().toLocaleDateString('en-CA');
+            let st = { date: today, n: 0 };
+            try {
+                const raw = JSON.parse(localStorage.getItem(QUEUE_KEY));
+                if (raw && raw.date === today) st = raw;
+            } catch (err) { /* abaikan */ }
+            st.n += 1;
+            try { localStorage.setItem(QUEUE_KEY, JSON.stringify(st)); } catch (err) { /* abaikan */ }
+            return st.n;
+        }
+        const fmtQueue = n => (n ? '#' + String(n).padStart(3, '0') : '-');
+        // Urutan antrean: pesanan yang dibuat lebih dulu berada paling depan
+        const byQueueOrder = (a, b) => (a.createdAt || 0) - (b.createdAt || 0);
+        // Pesanan susulan hanya digabung selama dapur belum mulai memasak
+        const findMergeTarget = table => appState.orders.find(o => o.table === table && (o.status === 'unpaid' || o.status === 'paid'));
+        // Jumlah pesanan di depan yang masih diproses dapur
+        const queueAhead = order => appState.orders.filter(o => (o.status === 'paid' || o.status === 'cooking') && byQueueOrder(o, order) < 0).length;
+
+        // =====================================================================
+        // 2. STATE APLIKASI
+        // =====================================================================
+        const appState = {
+            activeTab: 'qrgen',
+            customerStage: 'scan',
+            selectedTable: null,
+            lockedByQR: false,
+            selectedCategory: 'all',
+            variantPick: {},
+            cart: {},
+            selectedPayment: null,
+            activeOrderId: null,
+            qrTable: '01',
+            orders: [],
+            cameraStream: null,
+            cameraFacingMode: 'environment',
+            scanAnimationId: null,
+            barcodeDetector: null,
+            isScanningFrame: false
+        };
+
+        // =====================================================================
+        // 3. ENCODER & DECODER QR CODE MANDIRI (STANDAR ISO/IEC 18004 - BYTE MODE, ECC-L)
+        // Mendukung Version 1-6 agar QR dapat dipindai kamera HP / scanner standar
+        // =====================================================================
+        const QRCodeEngine = (() => {
+            // Tabel GF(2^8) dengan polinomial primitif 0x11d (285)
+            const EXP_TABLE = new Uint8Array(256);
+            const LOG_TABLE = new Uint8Array(256);
+
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP_TABLE[i] = x;
+                LOG_TABLE[x] = i;
+                x <<= 1;
+                if (x & 0x100) {
+                    x ^= 0x11d;
+                }
+            }
+            EXP_TABLE[255] = EXP_TABLE[0];
+
+            function gfMul(a, b) {
+                if (a === 0 || b === 0) return 0;
+                return EXP_TABLE[(LOG_TABLE[a] + LOG_TABLE[b]) % 255];
+            }
+
+            // Kapasitas data byte untuk Error Correction Level L (Versions 1..6)
+            // [version, size, totalCodewords, ecCodewordsPerBlock, numBlocks]
+            const VERSION_SPECS = [
+                { version: 1, size: 21, totalCodewords: 26, ecPerBlock: 7, blocks: 1 },
+                { version: 2, size: 25, totalCodewords: 44, ecPerBlock: 10, blocks: 1 },
+                { version: 3, size: 29, totalCodewords: 70, ecPerBlock: 15, blocks: 1 },
+                { version: 4, size: 33, totalCodewords: 100, ecPerBlock: 20, blocks: 1 },
+                { version: 5, size: 37, totalCodewords: 134, ecPerBlock: 26, blocks: 1 },
+                { version: 6, size: 41, totalCodewords: 172, ecPerBlock: 18, blocks: 2 }
+            ];
+
+            // Alignment pattern center coordinates per version (index = version - 1)
+            const ALIGN_CENTERS = [
+                [],
+                [6, 18],
+                [6, 22],
+                [6, 26],
+                [6, 30],
+                [6, 34]
+            ];
+
+            function utf8Bytes(text) {
+                if (typeof TextEncoder !== 'undefined') {
+                    return Array.from(new TextEncoder().encode(String(text)));
+                }
+                const utf8 = unescape(encodeURIComponent(String(text)));
+                const arr = [];
+                for (let i = 0; i < utf8.length; i++) arr.push(utf8.charCodeAt(i));
+                return arr;
+            }
+
+            function selectSpecForBytes(byteLength) {
+                for (let i = 0; i < VERSION_SPECS.length; i++) {
+                    const spec = VERSION_SPECS[i];
+                    const dataCodewords = spec.totalCodewords - (spec.ecPerBlock * spec.blocks);
+                    const countBits = spec.version >= 10 ? 16 : 8;
+                    // 4 bits mode (0100) + countBits + 8*byteLength + terminator (up to 4 bits)
+                    const totalBitsNeeded = 4 + countBits + byteLength * 8;
+                    const maxDataBits = dataCodewords * 8;
+                    if (totalBitsNeeded <= maxDataBits) {
+                        return { ...spec, dataCodewords, countBits };
+                    }
+                }
+                return null;
+            }
+
+            function rsGeneratorPoly(ecLen) {
+                let poly = [1];
+                for (let i = 0; i < ecLen; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    const factor = EXP_TABLE[i];
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], factor);
+                    }
+                    poly = next;
+                }
+                return poly.slice(1);
+            }
+
+            function rsEncodeBlock(dataBlock, ecLen) {
+                const gen = rsGeneratorPoly(ecLen);
+                const rem = new Array(ecLen).fill(0);
+                for (let i = 0; i < dataBlock.length; i++) {
+                    const factor = dataBlock[i] ^ rem[0];
+                    rem.shift();
+                    rem.push(0);
+                    for (let j = 0; j < ecLen; j++) {
+                        rem[j] ^= gfMul(gen[j], factor);
+                    }
+                }
+                return rem;
+            }
+
+            function buildCodewords(bytes, spec) {
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) {
+                        bits.push(((val >>> i) & 1) === 1);
+                    }
+                };
+
+                // Byte mode indicator = 0100 (4)
+                pushBits(0b0100, 4);
+                pushBits(bytes.length, spec.countBits);
+                for (let i = 0; i < bytes.length; i++) {
+                    pushBits(bytes[i], 8);
+                }
+
+                const maxBits = spec.dataCodewords * 8;
+                const terminatorLen = Math.min(4, Math.max(0, maxBits - bits.length));
+                pushBits(0, terminatorLen);
+
+                while (bits.length % 8 !== 0) {
+                    bits.push(false);
+                }
+
+                const dataCodewords = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let byteVal = 0;
+                    for (let b = 0; b < 8; b++) {
+                        byteVal = (byteVal << 1) | (bits[i + b] ? 1 : 0);
+                    }
+                    dataCodewords.push(byteVal);
+                }
+
+                const padBytes = [0xec, 0x11];
+                let padIdx = 0;
+                while (dataCodewords.length < spec.dataCodewords) {
+                    dataCodewords.push(padBytes[padIdx % 2]);
+                    padIdx++;
+                }
+
+                // Split into blocks & compute EC codewords
+                const baseBlockLen = Math.floor(spec.dataCodewords / spec.blocks);
+                const extraBlocks = spec.dataCodewords % spec.blocks;
+                const dataBlocks = [];
+                const ecBlocks = [];
+                let cursor = 0;
+
+                for (let b = 0; b < spec.blocks; b++) {
+                    const len = baseBlockLen + (b >= spec.blocks - extraBlocks ? 1 : 0);
+                    const block = dataCodewords.slice(cursor, cursor + len);
+                    cursor += len;
+                    dataBlocks.push(block);
+                    ecBlocks.push(rsEncodeBlock(block, spec.ecPerBlock));
+                }
+
+                const interleaved = [];
+                const maxDataLen = Math.max(...dataBlocks.map(blk => blk.length));
+                for (let i = 0; i < maxDataLen; i++) {
+                    for (let b = 0; b < dataBlocks.length; b++) {
+                        if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+                    }
+                }
+                for (let i = 0; i < spec.ecPerBlock; i++) {
+                    for (let b = 0; b < ecBlocks.length; b++) {
+                        interleaved.push(ecBlocks[b][i]);
+                    }
+                }
+
+                const finalBits = [];
+                for (let i = 0; i < interleaved.length; i++) {
+                    for (let b = 7; b >= 0; b--) {
+                        finalBits.push(((interleaved[i] >>> b) & 1) === 1);
+                    }
+                }
+                return finalBits;
+            }
+
+            function createBaseMatrix(spec) {
+                const size = spec.size;
+                // val: null = data slot, true = dark fixed, false = light fixed
+                const grid = Array.from({ length: size }, () => Array(size).fill(null));
+                const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+                const placeBlock = (r0, c0, h, w, fn) => {
+                    for (let r = r0; r < r0 + h; r++) {
+                        for (let c = c0; c < c0 + w; c++) {
+                            if (r >= 0 && r < size && c >= 0 && c < size) {
+                                grid[r][c] = fn(r - r0, c - c0);
+                                reserved[r][c] = true;
+                            }
+                        }
+                    }
+                };
+
+                const placeFinder = (rTop, cLeft) => {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const rr = rTop + r;
+                            const cc = cLeft + c;
+                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                            const isBorder = r === -1 || r === 7 || c === -1 || c === 7;
+                            const isOuter = r === 0 || r === 6 || c === 0 || c === 6;
+                            const isInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            grid[rr][cc] = !isBorder && (isOuter || isInner);
+                            reserved[rr][cc] = true;
+                        }
+                    }
+                };
+
+                placeFinder(0, 0);
+                placeFinder(0, size - 7);
+                placeFinder(size - 7, 0);
+
+                // Timing patterns
+                for (let i = 8; i < size - 8; i++) {
+                    const bit = i % 2 === 0;
+                    grid[6][i] = bit;
+                    reserved[6][i] = true;
+                    grid[i][6] = bit;
+                    reserved[i][6] = true;
+                }
+
+                // Alignment patterns for version >= 2
+                const centers = ALIGN_CENTERS[spec.version - 1] || [];
+                if (centers.length > 0) {
+                    for (let i = 0; i < centers.length; i++) {
+                        for (let j = 0; j < centers.length; j++) {
+                            const cr = centers[i];
+                            const cc = centers[j];
+                            // Skip overlaps with finder patterns
+                            if ((cr <= 8 && cc <= 8) || (cr <= 8 && cc >= size - 9) || (cr >= size - 9 && cc <= 8)) {
+                                continue;
+                            }
+                            for (let dr = -2; dr <= 2; dr++) {
+                                for (let dc = -2; dc <= 2; dc++) {
+                                    const isRing = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+                                    const isCenter = dr === 0 && dc === 0;
+                                    grid[cr + dr][cc + dc] = isRing || isCenter;
+                                    reserved[cr + dr][cc + dc] = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Dark module at [(4 * version) + 9, 8]
+                const darkRow = 4 * spec.version + 9;
+                if (darkRow < size) {
+                    grid[darkRow][8] = true;
+                    reserved[darkRow][8] = true;
+                }
+
+                // Reserve format info cells (around finders)
+                for (let i = 0; i < 9; i++) {
+                    if (i < size) {
+                        reserved[8][i] = true;
+                        reserved[i][8] = true;
+                    }
+                }
+                for (let i = 0; i < 8; i++) {
+                    if (size - 1 - i >= 0) {
+                        reserved[8][size - 1 - i] = true;
+                        reserved[size - 1 - i][8] = true;
+                    }
+                }
+
+                // Keep helper silence from lint
+                void placeBlock;
+
+                return { grid, reserved };
+            }
+
+            // Format info for ECC Level L (01) and Mask 0..7
+            function getFormatBits(maskId) {
+                // ECC L = 01 (bits 14..13), mask = 3 bits (bits 12..10)
+                let data = (0b01 << 3) | (maskId & 0b111);
+                let rem = data << 10;
+                const poly = 0b10100110111; // x^10 + x^8 + x^5 + x^4 + x^2 + x + 1
+                for (let i = 14; i >= 10; i--) {
+                    if ((rem >>> i) & 1) {
+                        rem ^= poly << (i - 10);
+                    }
+                }
+                const formatWord = ((data << 10) | rem) ^ 0b101010000010010;
+                const bits = [];
+                for (let i = 14; i >= 0; i--) {
+                    bits.push(((formatWord >>> i) & 1) === 1);
+                }
+                return bits;
+            }
+
+            function applyFormatInfo(grid, maskId) {
+                const size = grid.length;
+                const bits = getFormatBits(maskId);
+
+                // Around top-left finder
+                const topLeftCoords = [
+                    [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+                    [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+                ];
+                for (let i = 0; i < 15; i++) {
+                    const [r, c] = topLeftCoords[i];
+                    grid[r][c] = bits[i];
+                }
+
+                // Split across bottom-left and top-right
+                for (let i = 0; i < 7; i++) {
+                    grid[size - 1 - i][8] = bits[i];
+                }
+                for (let i = 7; i < 15; i++) {
+                    grid[8][size - 15 + i] = bits[i];
+                }
+            }
+
+            function maskCondition(maskId, r, c) {
+                switch (maskId) {
+                    case 0: return (r + c) % 2 === 0;
+                    case 1: return r % 2 === 0;
+                    case 2: return c % 3 === 0;
+                    case 3: return (r + c) % 3 === 0;
+                    case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+                    case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+                    case 6: return ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0;
+                    case 7: return ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0;
+                    default: return (r + c) % 2 === 0;
+                }
+            }
+
+            function scoreMatrix(grid) {
+                const size = grid.length;
+                let penalty = 0;
+
+                // Rule 1: adjacent same color in rows & cols
+                for (let r = 0; r < size; r++) {
+                    let run = 1;
+                    for (let c = 1; c < size; c++) {
+                        if (grid[r][c] === grid[r][c - 1]) {
+                            run++;
+                        } else {
+                            if (run >= 5) penalty += 3 + (run - 5);
+                            run = 1;
+                        }
+                    }
+                    if (run >= 5) penalty += 3 + (run - 5);
+                }
+
+                for (let c = 0; c < size; c++) {
+                    let run = 1;
+                    for (let r = 1; r < size; r++) {
+                        if (grid[r][c] === grid[r - 1][c]) {
+                            run++;
+                        } else {
+                            if (run >= 5) penalty += 3 + (run - 5);
+                            run = 1;
+                        }
+                    }
+                    if (run >= 5) penalty += 3 + (run - 5);
+                }
+
+                // Rule 2: 2x2 blocks
+                for (let r = 0; r < size - 1; r++) {
+                    for (let c = 0; c < size - 1; c++) {
+                        const v = grid[r][c];
+                        if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) {
+                            penalty += 3;
+                        }
+                    }
+                }
+
+                // Rule 4: dark module percentage
+                let darkCount = 0;
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (grid[r][c]) darkCount++;
+                    }
+                }
+                const pct = (darkCount * 100) / (size * size);
+                const prev5 = Math.floor(pct / 5) * 5;
+                const next5 = prev5 + 5;
+                penalty += Math.min(Math.abs(prev5 - 50), Math.abs(next5 - 50)) * 2;
+
+                return penalty;
+            }
+
+            function encodeMatrix(text) {
+                const bytes = utf8Bytes(text);
+                const spec = selectSpecForBytes(bytes.length);
+                if (!spec) {
+                    return null;
+                }
+
+                const dataBits = buildCodewords(bytes, spec);
+                const { grid: baseGrid, reserved } = createBaseMatrix(spec);
+
+                // Place bits in zigzag upward/downward pairs of columns
+                const size = spec.size;
+                let bitPtr = 0;
+                let goingUp = true;
+
+                for (let c = size - 1; c >= 1; c -= 2) {
+                    if (c === 6) c = 5; // skip vertical timing line
+                    const rows = goingUp
+                        ? Array.from({ length: size }, (_, idx) => size - 1 - idx)
+                        : Array.from({ length: size }, (_, idx) => idx);
+
+                    for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+                        const r = rows[rIdx];
+                        for (let offset = 0; offset < 2; offset++) {
+                            const col = c - offset;
+                            if (!reserved[r][col]) {
+                                baseGrid[r][col] = bitPtr < dataBits.length ? dataBits[bitPtr] : false;
+                                bitPtr++;
+                            }
+                        }
+                    }
+                    goingUp = !goingUp;
+                }
+
+                let bestGrid = null;
+                let bestScore = Infinity;
+
+                for (let mask = 0; mask < 8; mask++) {
+                    const candidate = baseGrid.map(row => row.slice());
+                    for (let r = 0; r < size; r++) {
+                        for (let c = 0; c < size; c++) {
+                            if (!reserved[r][c] && maskCondition(mask, r, c)) {
+                                candidate[r][c] = !candidate[r][c];
+                            }
+                        }
+                    }
+                    applyFormatInfo(candidate, mask);
+                    const sc = scoreMatrix(candidate);
+                    if (sc < bestScore) {
+                        bestScore = sc;
+                        bestGrid = candidate;
+                    }
+                }
+
+                return bestGrid;
+            }
+
+            function drawToCanvas(canvas, payloadText) {
+                try {
+                    if (!canvas || typeof canvas.getContext !== 'function') return false;
+                    const ctx = canvas.getContext('2d');
+                    const sizePx = canvas.width || 210;
+
+                    ctx.clearRect(0, 0, sizePx, sizePx);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, sizePx, sizePx);
+
+                    const matrix = encodeMatrix(payloadText);
+                    if (!matrix) {
+                        // Fallback visual jika teks sangat panjang
+                        ctx.fillStyle = '#2a1a12';
+                        ctx.font = 'bold 11px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('QR Kantin Pojok', sizePx / 2, sizePx / 2);
+                        return false;
+                    }
+
+                    const modules = matrix.length;
+                    const quietZone = 3;
+                    const totalCells = modules + quietZone * 2;
+                    const cellPx = Math.floor(sizePx / totalCells);
+                    const origin = Math.floor((sizePx - cellPx * totalCells) / 2);
+
+                    ctx.fillStyle = '#2a1a12';
+                    for (let r = 0; r < modules; r++) {
+                        for (let c = 0; c < modules; c++) {
+                            if (matrix[r][c]) {
+                                ctx.fillRect(
+                                    origin + (c + quietZone) * cellPx,
+                                    origin + (r + quietZone) * cellPx,
+                                    cellPx,
+                                    cellPx
+                                );
+                            }
+                        }
+                    }
+                    return true;
+                } catch (err) {
+                    console.error('QRCodeEngine drawToCanvas error:', err);
+                    return false;
+                }
+            }
+
+            // Decoder QR mandiri berbasis sampel grid finder pattern dari ImageData canvas
+            function decodeFromImageData(imageData) {
+                try {
+                    if (!imageData || !imageData.data || !imageData.width || !imageData.height) {
+                        return null;
+                    }
+                    const { width, height, data } = imageData;
+                    const lum = new Uint8Array(width * height);
+
+                    // Hitung luminansi & rata-rata intensitas untuk threshold adaptif
+                    let sum = 0;
+                    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+                        const y = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+                        lum[p] = y;
+                        sum += y;
+                    }
+                    const threshold = Math.max(60, Math.min(195, Math.round(sum / (width * height)) - 10));
+
+                    const isDark = (xPos, yPos) => {
+                        const ix = Math.max(0, Math.min(width - 1, Math.round(xPos)));
+                        const iy = Math.max(0, Math.min(height - 1, Math.round(yPos)));
+                        return lum[iy * width + ix] < threshold;
+                    };
+
+                    // Cari kandidat garis pola 1:1:3:1:1 secara horizontal
+                    const candidates = [];
+                    const stepY = Math.max(1, Math.floor(height / 180));
+
+                    for (let y = 0; y < height; y += stepY) {
+                        let runs = [0, 0, 0, 0, 0];
+                        let state = 0; // 0: dark1, 1: light1, 2: dark3, 3: light2, 4: dark2
+                        let rowDark = false;
+
+                        for (let x = 0; x < width; x++) {
+                            const dark = isDark(x, y);
+                            if (dark) {
+                                if (!rowDark) {
+                                    if (state === 0) runs[0] = 0;
+                                    else if (state === 2) runs[2] = 0;
+                                    else if (state === 4) runs[4] = 0;
+                                }
+                                if (state === 1) {
+                                    state = 2;
+                                    runs[2] = 0;
+                                } else if (state === 3) {
+                                    state = 4;
+                                    runs[4] = 0;
+                                }
+                                if (state === 0) runs[0]++;
+                                else if (state === 2) runs[2]++;
+                                else if (state === 4) runs[4]++;
+                                rowDark = true;
+                            } else {
+                                if (rowDark) {
+                                    if (state === 0 && runs[0] > 0) {
+                                        state = 1;
+                                        runs[1] = 0;
+                                    } else if (state === 2 && runs[2] > 0) {
+                                        state = 3;
+                                        runs[3] = 0;
+                                    } else if (state === 4 && runs[4] > 0) {
+                                        // Evaluasi rasio 1:1:3:1:1
+                                        const total = runs[0] + runs[1] + runs[2] + runs[3] + runs[4];
+                                        const unit = total / 7;
+                                        if (unit >= 1.2) {
+                                            const ok0 = Math.abs(runs[0] - unit) <= unit * 0.65;
+                                            const ok1 = Math.abs(runs[1] - unit) <= unit * 0.65;
+                                            const ok2 = Math.abs(runs[2] - unit * 3) <= unit * 1.4;
+                                            const ok3 = Math.abs(runs[3] - unit) <= unit * 0.65;
+                                            const ok4 = Math.abs(runs[4] - unit) <= unit * 0.65;
+
+                                            if (ok0 && ok1 && ok2 && ok3 && ok4) {
+                                                const centerX = x - runs[4] - runs[3] - runs[2] / 2;
+                                                const centerY = y;
+                                                // Verifikasi vertikal pada centerX
+                                                let upDark = 0;
+                                                while (centerY - upDark >= 0 && isDark(centerX, centerY - upDark)) upDark++;
+                                                let dnDark = 0;
+                                                while (centerY + dnDark < height && isDark(centerX, centerY + dnDark)) dnDark++;
+                                                const vSpan = upDark + dnDark - 1;
+                                                if (vSpan >= runs[2] * 0.6 && vSpan <= runs[2] * 1.6) {
+                                                    candidates.push({
+                                                        x: centerX,
+                                                        y: centerY - upDark + vSpan / 2,
+                                                        moduleSize: total / 7
+                                                    });
+                                                }
+                                            }
+                                        }
+                                        // Geser jendela run ke belakang untuk menangkap overlap finder
+                                        runs = [runs[2], runs[3], runs[4], 1, 0];
+                                        state = 3;
+                                        rowDark = false;
+                                        continue;
+                                    }
+                                }
+                                if (state === 1) runs[1]++;
+                                else if (state === 3) runs[3]++;
+                                rowDark = false;
+                            }
+                        }
+                    }
+
+                    // Kelompokkan kandidat berdekatan
+                    const clustered = [];
+                    for (let i = 0; i < candidates.length; i++) {
+                        const c = candidates[i];
+                        const existing = clustered.find(
+                            g => Math.hypot(g.x - c.x, g.y - c.y) < Math.max(12, c.moduleSize * 3)
+                        );
+                        if (existing) {
+                            existing.sumX += c.x;
+                            existing.sumY += c.y;
+                            existing.sumM += c.moduleSize;
+                            existing.count++;
+                            existing.x = existing.sumX / existing.count;
+                            existing.y = existing.sumY / existing.count;
+                            existing.moduleSize = existing.sumM / existing.count;
+                        } else {
+                            clustered.push({
+                                x: c.x,
+                                y: c.y,
+                                moduleSize: c.moduleSize,
+                                sumX: c.x,
+                                sumY: c.y,
+                                sumM: c.moduleSize,
+                                count: 1
+                            });
+                        }
+                    }
+
+                    if (clustered.length < 3) return null;
+
+                    // Ambil 3 finder terbaik berdasarkan jumlah deteksi
+                    clustered.sort((a, b) => b.count - a.count);
+                    const top3 = clustered.slice(0, Math.min(6, clustered.length));
+
+                    // Cari segitiga valid top-left, top-right, bottom-left
+                    for (let i = 0; i < top3.length; i++) {
+                        for (let j = 0; j < top3.length; j++) {
+                            if (i === j) continue;
+                            for (let k = 0; k < top3.length; k++) {
+                                if (i === k || j === k) continue;
+                                const pA = top3[i];
+                                const pB = top3[j];
+                                const pC = top3[k];
+
+                                // Hitung sudut di pA antara pB dan pC
+                                const v1x = pB.x - pA.x;
+                                const v1y = pB.y - pA.y;
+                                const v2x = pC.x - pA.x;
+                                const v2y = pC.y - pA.y;
+                                const d1 = Math.hypot(v1x, v1y);
+                                const d2 = Math.hypot(v2x, v2y);
+                                if (d1 < 25 || d2 < 25) continue;
+
+                                const cosAngle = (v1x * v2x + v1y * v2y) / (d1 * d2);
+                                if (Math.abs(cosAngle) > 0.35) continue; // harus mendekati 90 derajat
+
+                                // Tentukan mana top-right (TR) dan bottom-left (BL) dengan cross product
+                                const cross = v1x * v2y - v1y * v2x;
+                                const tr = cross > 0 ? pB : pC;
+                                const bl = cross > 0 ? pC : pB;
+                                const tl = pA;
+
+                                // Estimasi jumlah modul dari jarak pusat finder ke finder (size - 7 modul)
+                                const distSpan = ((d1 + d2) / 2);
+                                const avgMod = (tl.moduleSize + tr.moduleSize + bl.moduleSize) / 3;
+                                const rawModules = (distSpan / Math.max(1.5, avgMod)) + 7;
+                                const estModules = Math.round(rawModules);
+
+                                // Cocokkan dengan ukuran QR standar 21, 25, 29, 33, 37, 41
+                                const standardSizes = [21, 25, 29, 33, 37, 41];
+                                let bestModSize = null;
+                                for (let sIdx = 0; sIdx < standardSizes.length; sIdx++) {
+                                    if (Math.abs(standardSizes[sIdx] - estModules) <= 2) {
+                                        bestModSize = standardSizes[sIdx];
+                                        break;
+                                    }
+                                }
+                                if (!bestModSize) continue;
+
+                                // Sampling grid perspektif bilinear dari 3 sudut pusat finder (3.5, 3.5), (size-3.5, 3.5), (3.5, size-3.5)
+                                const spanModules = bestModSize - 7;
+                                const gridBits = Array.from({ length: bestModSize }, () => Array(bestModSize).fill(false));
+
+                                for (let r = 0; r < bestModSize; r++) {
+                                    for (let c = 0; c < bestModSize; c++) {
+                                        const u = (c - 3.5) / spanModules;
+                                        const v = (r - 3.5) / spanModules;
+                                        const px = tl.x + u * (tr.x - tl.x) + v * (bl.x - tl.x);
+                                        const py = tl.y + u * (tr.y - tl.y) + v * (bl.y - tl.y);
+                                        gridBits[r][c] = isDark(px, py);
+                                    }
+                                }
+
+                                // Baca format info untuk mask (bits 12..10 di-XOR dengan 0b101010000010010)
+                                const fmtCoords = [
+                                    [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+                                    [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+                                ];
+                                let fmtVal = 0;
+                                for (let idx = 0; idx < 15; idx++) {
+                                    const [fr, fc] = fmtCoords[idx];
+                                    fmtVal = (fmtVal << 1) | (gridBits[fr][fc] ? 1 : 0);
+                                }
+                                const unmaskedFmt = (fmtVal ^ 0b101010000010010) >>> 10;
+                                const maskId = unmaskedFmt & 0b111;
+
+                                // Rekonstruksi data bits (byte mode = 0100) dari kolom kanan ke kiri
+                                const { reserved } = createBaseMatrix({
+                                    version: (bestModSize - 17) / 4,
+                                    size: bestModSize
+                                });
+
+                                const extractedBits = [];
+                                let goingUp = true;
+                                for (let colPair = bestModSize - 1; colPair >= 1; colPair -= 2) {
+                                    if (colPair === 6) colPair = 5;
+                                    const rows = goingUp
+                                        ? Array.from({ length: bestModSize }, (_, idx) => bestModSize - 1 - idx)
+                                        : Array.from({ length: bestModSize }, (_, idx) => idx);
+
+                                    for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+                                        const r = rows[rIdx];
+                                        for (let off = 0; off < 2; off++) {
+                                            const c = colPair - off;
+                                            if (!reserved[r][c]) {
+                                                let bit = gridBits[r][c];
+                                                if (maskCondition(maskId, r, c)) bit = !bit;
+                                                extractedBits.push(bit ? 1 : 0);
+                                            }
+                                        }
+                                    }
+                                    goingUp = !goingUp;
+                                }
+
+                                if (extractedBits.length < 16) continue;
+                                const mode = (extractedBits[0] << 3) | (extractedBits[1] << 2) | (extractedBits[2] << 1) | extractedBits[3];
+                                if (mode !== 0b0100) continue; // Byte mode
+
+                                const version = (bestModSize - 17) / 4;
+                                const countBitLen = version >= 10 ? 16 : 8;
+                                if (extractedBits.length < 4 + countBitLen) continue;
+
+                                let charCount = 0;
+                                for (let b = 0; b < countBitLen; b++) {
+                                    charCount = (charCount << 1) | extractedBits[4 + b];
+                                }
+                                if (charCount <= 0 || charCount > 200) continue;
+
+                                const dataStart = 4 + countBitLen;
+                                if (extractedBits.length < dataStart + charCount * 8) continue;
+
+                                const outBytes = new Uint8Array(charCount);
+                                for (let idx = 0; idx < charCount; idx++) {
+                                    let val = 0;
+                                    for (let b = 0; b < 8; b++) {
+                                        val = (val << 1) | extractedBits[dataStart + idx * 8 + b];
+                                    }
+                                    outBytes[idx] = val;
+                                }
+
+                                const decoded = typeof TextDecoder !== 'undefined'
+                                    ? new TextDecoder('utf-8', { fatal: false }).decode(outBytes)
+                                    : String.fromCharCode.apply(null, outBytes);
+
+                                // Validasi karakter cetak wajar
+                                if (decoded && /^[\x20-\x7E\n\r\t]+$/.test(decoded)) {
+                                    return decoded.trim();
+                                }
+                            }
+                        }
+                    }
+                    return null;
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            return {
+                drawToCanvas,
+                decodeFromImageData
+            };
+        })();
+
+        // =====================================================================
+        // 4. INISIALISASI, SCANNER KAMERA & UNGGAH GAMBAR QR
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadOrders();
+                buildPresetTableButtons();
+                renderMenuGrid();
+                renderStaffQueues();
+
+                if (typeof window.BarcodeDetector === 'function') {
+                    try {
+                        appState.barcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+                    } catch (err) {
+                        appState.barcodeDetector = null;
+                    }
+                }
+
+                const params = new URLSearchParams(window.location.search);
+                const rawTable = params.get('meja') || params.get('table') || (window.location.hash.match(/^#meja-([A-Za-z0-9-]+)$/i) || [])[1];
+                const rawCode = params.get('kode') || params.get('qr');
+
+                const hasTableParam = (rawTable && rawTable.trim() !== '') || (rawCode && rawCode.trim() !== '');
+                const candidateTable = !hasTableParam ? null : (rawTable && rawTable.trim() !== ''
+                    ? formatTableNumber(rawTable.trim())
+                    : extractTableFromPayload(rawCode.trim()) || '01');
+
+                if (hasTableParam && !isKnownTable(candidateTable)) {
+                    applyTableLockUI(false);
+                    switchMainTab('customer');
+                    showToast(`Meja ${candidateTable} tidak terdaftar. Silakan pilih meja dari daftar.`, 'warning');
+                } else if (hasTableParam) {
+                    const cleanTable = candidateTable;
+                    const tableUrl = buildUniqueTableURL(cleanTable);
+                    appState.selectedTable = cleanTable;
+                    appState.lockedByQR = true;
+
+                    try {
+                        window.history.replaceState({}, '', tableUrl);
+                    } catch (err) {
+                        // abaikan
+                    }
+
+                    const selectEl = document.getElementById('select-table-manual');
+                    if (selectEl) {
+                        const exists = Array.from(selectEl.options).some(opt => opt.value === cleanTable);
+                        if (exists) selectEl.value = cleanTable;
+                    }
+
+                    applyTableLockUI(true);
+                    switchMainTab('customer');
+                    setCustomerStage('menu');
+                    showToast(`Meja ${cleanTable} ketemu! 🎯 Silakan pilih menu favoritmu 😋`, 'success');
+                } else {
+                    applyTableLockUI(false);
+                    switchMainTab('qrgen');
+                    updateTableQRPreview('01');
+                }
+
+                window.addEventListener('storage', (event) => {
+                    if (event.key === STORAGE_KEY) {
+                        loadOrders();
+                        renderStaffQueues();
+                        if (appState.activeOrderId) {
+                            renderTrackingStage();
+                        }
+                    }
+                });
+
+                window.addEventListener('beforeunload', () => {
+                    stopCameraScanner();
+                });
+            } catch (err) {
+                console.error('Inisialisasi gagal:', err);
+                showToast('Terjadi kendala saat memuat aplikasi.', 'error');
+            }
+        });
+
+        async function startCameraScanner() {
+            const feedbackEl = document.getElementById('qr-scan-feedback');
+            const statusTextEl = document.getElementById('qr-scanner-status-text');
+
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                if (statusTextEl) statusTextEl.textContent = 'Browser tidak mendukung akses kamera langsung.';
+                if (feedbackEl) feedbackEl.textContent = 'Gunakan tombol "Pilih / Unggah Gambar QR" atau pilih nomor meja manual di bawah.';
+                showToast('Kamera tidak didukung di browser ini. Gunakan unggah gambar atau pilih meja.', 'warning');
+                return;
+            }
+
+            stopCameraScanner();
+
+            try {
+                if (feedbackEl) feedbackEl.textContent = 'Meminta izin kamera...';
+                let stream;
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { ideal: appState.cameraFacingMode },
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        },
+                        audio: false
+                    });
+                } catch (firstErr) {
+                    // Izin ditolak tidak perlu dicoba ulang; selain itu coba pengaturan kamera paling sederhana
+                    if (firstErr && (firstErr.name === 'NotAllowedError' || firstErr.name === 'SecurityError')) throw firstErr;
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                appState.cameraStream = stream;
+                const videoEl = document.getElementById('qr-camera-video');
+                const placeholderEl = document.getElementById('qr-camera-placeholder');
+                const reticleEl = document.getElementById('qr-camera-reticle');
+                const startBtn = document.getElementById('btn-start-camera');
+                const stopBtn = document.getElementById('btn-stop-camera');
+                const switchBtn = document.getElementById('btn-switch-camera');
+
+                if (videoEl) {
+                    videoEl.srcObject = stream;
+                    videoEl.classList.remove('hidden');
+                    await videoEl.play();
+                }
+                if (placeholderEl) placeholderEl.classList.add('hidden');
+                if (reticleEl) reticleEl.classList.remove('hidden');
+                if (startBtn) startBtn.classList.add('hidden');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+                if (switchBtn) switchBtn.classList.remove('hidden');
+
+                if (feedbackEl) feedbackEl.textContent = 'Kamera aktif — arahkan ke QR Code meja Kantin Pojok.';
+                appState.scanAnimationId = requestAnimationFrame(scanCameraLoop);
+            } catch (err) {
+                console.error('Gagal membuka kamera:', err);
+                const inFrame = window.self !== window.top;
+                const reasons = {
+                    NotAllowedError: inFrame
+                        ? 'Kamera diblokir. Halaman ini dibuka di dalam bingkai (misalnya di claude.ai) yang tidak memberi izin kamera. Unduh file HTML dan buka langsung di Chrome.'
+                        : 'Izin kamera ditolak. Klik ikon gembok di sebelah alamat, ubah Kamera menjadi Izinkan, lalu muat ulang halaman.',
+                    SecurityError: 'Kamera diblokir oleh keamanan browser. Gunakan alamat https:// atau buka file langsung di Chrome.',
+                    NotFoundError: 'Tidak ada kamera yang ditemukan di perangkat ini.',
+                    NotReadableError: 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.'
+                };
+                const reason = reasons[err && err.name] || `Kamera tidak dapat dibuka (${(err && err.name) || 'error tidak dikenal'}).`;
+                if (statusTextEl) statusTextEl.textContent = reason;
+                if (feedbackEl) feedbackEl.textContent = 'Anda tetap bisa mengunggah gambar QR atau memilih nomor meja secara manual.';
+                showToast(reason, 'warning');
+            }
+        }
+
+        function switchCameraFacing() {
+            appState.cameraFacingMode = appState.cameraFacingMode === 'environment' ? 'user' : 'environment';
+            startCameraScanner();
+        }
+
+        function stopCameraScanner() {
+            if (appState.scanAnimationId) {
+                cancelAnimationFrame(appState.scanAnimationId);
+                appState.scanAnimationId = null;
+            }
+            if (appState.cameraStream) {
+                appState.cameraStream.getTracks().forEach(track => {
+                    try {
+                        track.stop();
+                    } catch (err) {
+                        // abaikan
+                    }
+                });
+                appState.cameraStream = null;
+            }
+
+            const videoEl = document.getElementById('qr-camera-video');
+            const placeholderEl = document.getElementById('qr-camera-placeholder');
+            const reticleEl = document.getElementById('qr-camera-reticle');
+            const startBtn = document.getElementById('btn-start-camera');
+            const stopBtn = document.getElementById('btn-stop-camera');
+            const switchBtn = document.getElementById('btn-switch-camera');
+
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.srcObject = null;
+                videoEl.classList.add('hidden');
+            }
+            if (placeholderEl) placeholderEl.classList.remove('hidden');
+            if (reticleEl) reticleEl.classList.add('hidden');
+            if (startBtn) startBtn.classList.remove('hidden');
+            if (stopBtn) stopBtn.classList.add('hidden');
+            if (switchBtn) switchBtn.classList.add('hidden');
+        }
+
+        async function scanCameraLoop() {
+            if (!appState.cameraStream) return;
+
+            const videoEl = document.getElementById('qr-camera-video');
+            const workCanvas = document.getElementById('qr-scan-work-canvas');
+
+            if (videoEl && workCanvas && videoEl.readyState >= 2 && !appState.isScanningFrame) {
+                appState.isScanningFrame = true;
+                try {
+                    let detectedValue = null;
+
+                    if (appState.barcodeDetector) {
+                        try {
+                            const codes = await appState.barcodeDetector.detect(videoEl);
+                            if (Array.isArray(codes) && codes.length > 0 && codes[0].rawValue) {
+                                detectedValue = codes[0].rawValue.trim();
+                            }
+                        } catch (err) {
+                            // Lanjut ke fallback canvas decoder
+                        }
+                    }
+
+                    if (!detectedValue) {
+                        const targetW = 480;
+                        const aspect = videoEl.videoHeight > 0 ? videoEl.videoHeight / videoEl.videoWidth : 0.75;
+                        const targetH = Math.max(120, Math.round(targetW * aspect));
+                        workCanvas.width = targetW;
+                        workCanvas.height = targetH;
+                        const ctx = workCanvas.getContext('2d');
+                        if (ctx) {
+                            ctx.drawImage(videoEl, 0, 0, targetW, targetH);
+                            const imgData = ctx.getImageData(0, 0, targetW, targetH);
+                            detectedValue = QRCodeEngine.decodeFromImageData(imgData);
+                        }
+                    }
+
+                    if (detectedValue) {
+                        appState.isScanningFrame = false;
+                        stopCameraScanner();
+                        handleScannedQRPayload(detectedValue);
+                        return;
+                    }
+                } finally {
+                    appState.isScanningFrame = false;
+                }
+            }
+
+            appState.scanAnimationId = requestAnimationFrame(scanCameraLoop);
+        }
+
+        async function handleQRImageUpload(event) {
+            const inputEl = event.target;
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            const feedbackEl = document.getElementById('qr-scan-feedback');
+            if (feedbackEl) feedbackEl.textContent = 'Memindai QR Code dari gambar...';
+
+            try {
+                const img = new Image();
+                const objectUrl = URL.createObjectURL(file);
+
+                img.onload = async () => {
+                    URL.revokeObjectURL(objectUrl);
+                    try {
+                        let decodedText = null;
+
+                        if (appState.barcodeDetector) {
+                            try {
+                                const detected = await appState.barcodeDetector.detect(img);
+                                if (Array.isArray(detected) && detected.length > 0 && detected[0].rawValue) {
+                                    decodedText = detected[0].rawValue.trim();
+                                }
+                            } catch (err) {
+                                // fallback ke canvas decoder
+                            }
+                        }
+
+                        if (!decodedText) {
+                            const maxSide = 640;
+                            const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                            const w = Math.max(64, Math.round((img.width || 300) * scale));
+                            const h = Math.max(64, Math.round((img.height || 300) * scale));
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            if (ctx) {
+                                ctx.fillStyle = '#ffffff';
+                                ctx.fillRect(0, 0, w, h);
+                                ctx.drawImage(img, 0, 0, w, h);
+                                const imgData = ctx.getImageData(0, 0, w, h);
+                                decodedText = QRCodeEngine.decodeFromImageData(imgData);
+                            }
+                        }
+
+                        if (decodedText) {
+                            handleScannedQRPayload(decodedText);
+                        } else {
+                            if (feedbackEl) feedbackEl.textContent = 'QR Code tidak terbaca pada gambar. Coba gambar lebih jelas atau pilih meja manual.';
+                            showToast('QR Code tidak terdeteksi pada gambar.', 'warning');
+                        }
+                    } finally {
+                        inputEl.value = '';
+                    }
+                };
+
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    inputEl.value = '';
+                    showToast('File gambar tidak dapat dibuka.', 'error');
+                };
+
+                img.src = objectUrl;
+            } catch (err) {
+                inputEl.value = '';
+                showToast('Gagal memproses gambar QR.', 'error');
+            }
+        }
+
+        function extractTableFromPayload(rawPayload) {
+            const text = String(rawPayload || '').trim();
+            if (!text) return null;
+
+            // Cek jika payload berupa URL dengan parameter ?meja=
+            try {
+                const parsedUrl = new URL(text);
+                const hashMatch = parsedUrl.hash.match(/^#meja-([A-Za-z0-9-]+)$/i);
+                if (hashMatch) return formatTableNumber(decodeURIComponent(hashMatch[1]));
+                const mejaParam = parsedUrl.searchParams.get('meja');
+                if (mejaParam && mejaParam.trim() !== '') {
+                    return formatTableNumber(mejaParam.trim());
+                }
+            } catch (err) {
+                // Bukan URL penuh, cek pola query atau teks langsung
+            }
+
+            const queryMatch = text.match(/[?&]meja=([^&\s]+)/i);
+            if (queryMatch && queryMatch[1]) {
+                return formatTableNumber(decodeURIComponent(queryMatch[1]));
+            }
+
+            const labelMatch = text.match(/^(?:MEJA|TABLE)\s*[-_:]?\s*([A-Za-z0-9-]+)$/i);
+            if (labelMatch && labelMatch[1]) {
+                return formatTableNumber(labelMatch[1]);
+            }
+
+            if (/^[A-Za-z0-9-]{1,12}$/.test(text)) {
+                return formatTableNumber(text);
+            }
+
+            return null;
+        }
+
+        function handleScannedQRPayload(rawPayload) {
+            const detectedTable = extractTableFromPayload(rawPayload);
+            if (!detectedTable) {
+                showToast(`QR terbaca ("${rawPayload.slice(0, 32)}"), namun bukan QR meja Kantin Pojok.`, 'warning');
+                return;
+            }
+
+            if (!isKnownTable(detectedTable)) {
+                showToast(`Meja ${detectedTable} tidak terdaftar. Silakan pilih meja dari daftar.`, 'warning');
+                return;
+            }
+
+            appState.selectedTable = detectedTable;
+            appState.lockedByQR = true;
+
+            try {
+                const baseUrl = window.location.href.split('?')[0];
+                window.history.replaceState({}, '', buildUniqueTableURL(detectedTable));
+                void baseUrl;
+            } catch (err) {
+                // abaikan
+            }
+
+            applyTableLockUI(true);
+            switchMainTab('customer');
+            setCustomerStage('menu');
+            showToast(`Scan berhasil! 📸 Meja ${detectedTable} sudah terkunci, tinggal pilih menu 🍜`, 'success');
+        }
+
+        function formatTableNumber(val) {
+            const cleaned = String(val || '').trim();
+            return /^\d+$/.test(cleaned) ? cleaned.padStart(2, '0') : cleaned.toUpperCase();
+        }
+
+        // Membuat kode identitas unik per meja agar URL dan pola barcode tiap meja berbeda jelas
+        function getTableUniqueCode(tableCode) {
+            const clean = formatTableNumber(tableCode || '01');
+            const slug = clean.replace(/[^A-Za-z0-9]/g, '') || '01';
+            const inputSeed = `${clean}|KANTIN-POJOK-TABLE-V3`;
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+
+            for (let i = 0; i < inputSeed.length; i++) {
+                const ch = inputSeed.charCodeAt(i);
+                h1 ^= ch;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 ^= (ch + i * 17);
+                h2 = Math.imul(h2, 0x85ebca6b);
+            }
+
+            const partA = ((h1 >>> 0) % 46656).toString(36).toUpperCase().padStart(3, '0');
+            const partB = ((h2 >>> 0) % 46656).toString(36).toUpperCase().padStart(3, '0');
+            return `KP-MJ-${slug}-${partA}${partB}`;
+        }
+
+        // Membentuk URL khusus per meja dengan parameter unik masing-masing meja
+        function buildUniqueTableURL(tableCode) {
+            const clean = formatTableNumber(tableCode || '01');
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            return `${baseUrl}#meja-${encodeURIComponent(clean.toLowerCase())}`;
+        }
+
+        function applyTableLockUI(isLocked) {
+            const navEl = document.getElementById('admin-nav-tabs');
+            const desktopBadge = document.getElementById('desktop-locked-table-badge');
+            const desktopText = document.getElementById('desktop-table-text');
+            const unlockBtn = document.getElementById('btn-unlock-table');
+            const statusTag = document.getElementById('table-status-tag');
+            const staffFooter = document.getElementById('footer-staff-access');
+
+            if (isLocked && appState.selectedTable) {
+                if (navEl) navEl.classList.add('hidden');
+                if (desktopBadge) {
+                    desktopBadge.classList.remove('hidden');
+                    desktopBadge.classList.add('sm:flex');
+                }
+                if (desktopText) desktopText.textContent = `Meja ${appState.selectedTable} Terkunci`;
+                if (unlockBtn) unlockBtn.classList.add('hidden');
+                if (statusTag) statusTag.textContent = 'Meja Terkunci (QR)';
+                if (staffFooter) staffFooter.classList.remove('hidden');
+            } else {
+                if (navEl) navEl.classList.remove('hidden');
+                if (desktopBadge) {
+                    desktopBadge.classList.add('hidden');
+                    desktopBadge.classList.remove('sm:flex');
+                }
+                if (unlockBtn) unlockBtn.classList.remove('hidden');
+                if (statusTag) statusTag.textContent = 'Meja Aktif';
+                if (staffFooter) staffFooter.classList.add('hidden');
+            }
+        }
+
+        function openStaffConsole() {
+            appState.lockedByQR = false;
+            applyTableLockUI(false);
+            switchMainTab('kitchen');
+            showToast('Akses Kasir & QR Meja dibuka.', 'info');
+        }
+
+        function loadOrders() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                appState.orders = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(appState.orders)) appState.orders = [];
+            } catch (err) {
+                appState.orders = [];
+            }
+        }
+
+        function saveOrders() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.orders));
+            } catch (err) {
+                console.error('Gagal menyimpan pesanan:', err);
+            }
+            renderStaffQueues();
+            if (appState.activeOrderId) {
+                renderTrackingStage();
+            }
+        }
+
+        // =====================================================================
+        // 5. UTILITAS FORMAT & TOAST
+        // =====================================================================
+        function formatIDR(amount) {
+            const safeNum = Number(amount) || 0;
+            return 'Rp ' + safeNum.toLocaleString('id-ID');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-slate-950 border-amber-600',
+                info: 'bg-slate-900 text-white border-slate-800'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 pointer-events-auto transition-all`;
+
+            const span = document.createElement('span');
+            span.textContent = message;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'opacity-80 hover:opacity-100 font-bold text-xs';
+            closeBtn.textContent = '✕';
+            closeBtn.onclick = () => toast.remove();
+
+            toast.appendChild(span);
+            toast.appendChild(closeBtn);
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 3400);
+        }
+
+        function copyTextValue(text, successMsg) {
+            if (!text) return;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'absolute';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // =====================================================================
+        // 6. NAVIGASI TAB & TAHAP PELANGGAN
+        // =====================================================================
+        function switchMainTab(tabName) {
+            appState.activeTab = tabName;
+            const tabs = ['customer', 'qrgen', 'kitchen'];
+
+            tabs.forEach(t => {
+                const sectionEl = document.getElementById(`view-${t}`);
+                const btnEl = document.getElementById(`tab-btn-${t}`);
+                if (sectionEl) {
+                    if (t === tabName) sectionEl.classList.remove('hidden');
+                    else sectionEl.classList.add('hidden');
+                }
+                if (btnEl) {
+                    if (t === tabName) {
+                        btnEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-700 shadow-sm whitespace-nowrap';
+                    } else {
+                        btnEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap';
+                    }
+                }
+            });
+
+            if (tabName === 'qrgen') {
+                updateTableQRPreview(appState.qrTable || '01');
+            } else if (tabName === 'kitchen') {
+                renderStaffQueues();
+            }
+            updateFloatingCartVisibility();
+        }
+
+        function setCustomerStage(stageName) {
+            appState.customerStage = stageName;
+            const stages = ['scan', 'menu', 'review', 'payment', 'tracking'];
+
+            stages.forEach(st => {
+                const el = document.getElementById(`stage-${st}`);
+                if (el) {
+                    if (st === stageName) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            const mobileBadge = document.getElementById('header-table-badge-mobile');
+            const mobileText = document.getElementById('mobile-table-text');
+            if (appState.selectedTable && stageName !== 'scan') {
+                if (mobileBadge) {
+                    mobileBadge.classList.remove('hidden');
+                    mobileBadge.classList.add('flex');
+                }
+                if (mobileText) mobileText.textContent = `Meja ${appState.selectedTable}`;
+                setText('active-table-heading', `Meja ${appState.selectedTable}`);
+                setText('cart-table-label', `Meja ${appState.selectedTable}`);
+                setText('review-table-badge', `Meja ${appState.selectedTable}`);
+                setText('payment-table-badge', `Meja ${appState.selectedTable}`);
+            } else if (mobileBadge) {
+                mobileBadge.classList.add('hidden');
+                mobileBadge.classList.remove('flex');
+            }
+
+            const stepByStage = { scan: 1, menu: 2, review: 3, payment: 3, tracking: 4 };
+            const activeStep = stepByStage[stageName] || 1;
+
+            for (let i = 1; i <= 4; i++) {
+                const ind = document.getElementById(`step-ind-${i}`);
+                if (!ind) continue;
+                const badge = ind.querySelector('span');
+                if (i < activeStep) {
+                    ind.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+                    if (badge) {
+                        badge.className = 'w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold';
+                        badge.textContent = '✓';
+                    }
+                } else if (i === activeStep) {
+                    ind.className = 'flex items-center gap-2 text-emerald-700 font-bold';
+                    if (badge) {
+                        badge.className = 'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold';
+                        badge.textContent = String(i);
+                    }
+                } else {
+                    ind.className = 'flex items-center gap-2 text-slate-400';
+                    if (badge) {
+                        badge.className = 'w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs';
+                        badge.textContent = String(i);
+                    }
+                }
+            }
+
+            updateFloatingCartVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        }
+
+        function confirmManualTable() {
+            stopCameraScanner();
+            const selectEl = document.getElementById('select-table-manual');
+            const chosen = selectEl && selectEl.value ? selectEl.value : getTables()[0];
+
+            appState.selectedTable = formatTableNumber(chosen);
+            appState.lockedByQR = true;
+
+            try {
+                const tableUrl = buildUniqueTableURL(appState.selectedTable);
+                window.history.replaceState({}, '', tableUrl);
+            } catch (err) {
+                // abaikan
+            }
+
+            applyTableLockUI(true);
+            setCustomerStage('menu');
+            showToast(`Meja ${appState.selectedTable} siap! 🪑 Saatnya berburu makanan 🍛`, 'success');
+        }
+
+        function resetToTableSelection() {
+            if (appState.lockedByQR) return;
+            appState.selectedTable = null;
+            setCustomerStage('scan');
+        }
+
+        // =====================================================================
+        // 7. KATALOG MENU & KERANJANG
+        // =====================================================================
+        function filterCategory(category) {
+            appState.selectedCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm whitespace-nowrap';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 whitespace-nowrap';
+                }
+            });
+            renderMenuGrid();
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById('menu-grid');
+            if (!grid) return;
+
+            const searchInput = document.getElementById('search-menu-input');
+            const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+            const filteredItems = MENU_DATA.filter(item => {
+                const matchCat = appState.selectedCategory === 'all' || item.category === appState.selectedCategory;
+                const matchText = item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            if (filteredItems.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Yah, menunya ngumpet 🙈 Coba kata kunci lain ya</div>';
+                return;
+            }
+
+            grid.innerHTML = filteredItems.map(item => {
+                const pick = Math.min(appState.variantPick[item.id] || 0, item.options.length - 1);
+                const opt = item.options[pick];
+                const entry = appState.cart[opt.id] || { qty: 0, note: '' };
+                const inCart = item.options.some(o => appState.cart[o.id]);
+                const activeBorder = inCart ? 'border-emerald-500 ring-1 ring-emerald-500/20' : 'border-slate-200';
+
+                const chipsHtml = item.options.length > 1
+                    ? `<div class="flex flex-wrap gap-1.5 mb-3">${item.options.map((o, i) => `
+                            <button type="button" onclick="pickVariant('${item.id}', ${i})" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${i === pick ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-500'}">${o.label}</button>`).join('')}</div>`
+                    : '';
+
+                const summaryHtml = item.options.length > 1 && inCart
+                    ? `<p class="text-[11px] text-emerald-700 font-semibold mb-2">Di keranjang: ${item.options.filter(o => appState.cart[o.id]).map(o => `${o.label} ×${appState.cart[o.id].qty}`).join(', ')}</p>`
+                    : '';
+
+                const controlHtml = entry.qty === 0
+                    ? `<button type="button" onclick="changeItemQty('${opt.id}', 1)" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-semibold text-xs transition-colors">+ Tambah</button>`
+                    : `<div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                            <button type="button" onclick="changeItemQty('${opt.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 hover:text-rose-600 font-bold shadow-sm">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${entry.qty}</span>
+                            <button type="button" onclick="changeItemQty('${opt.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-bold shadow-sm">+</button>
+                       </div>`;
+
+                const noteHtml = entry.qty > 0
+                    ? `<input type="text" value="${escapeHtmlAttr(entry.note)}" oninput="setItemNote('${opt.id}', this.value)" placeholder="Catatan (cth: tidak pedas, es sedikit)..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">`
+                    : '';
+
+                return `
+                    <div class="bg-white rounded-2xl border ${activeBorder} p-4 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
+                                <div class="flex-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">${item.category}</span>
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">${item.name}</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 ${item.pilihan ? 'mb-1.5' : 'mb-3'}">${item.desc}</p>
+                            ${item.pilihan ? `<p class="text-xs text-slate-600 font-semibold mb-3">${item.pilihan}</p>` : ''}
+                            ${chipsHtml}
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            ${summaryHtml}
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-emerald-600 text-sm sm:text-base">${formatIDR(opt.price)}</span>
+                                ${controlHtml}
+                            </div>
+                            ${noteHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function pickVariant(itemId, idx) {
+            appState.variantPick[itemId] = idx;
+            renderMenuGrid();
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function changeItemQty(itemId, delta) {
+            if (!appState.cart[itemId]) {
+                appState.cart[itemId] = { qty: 0, note: '' };
+            }
+            appState.cart[itemId].qty += delta;
+            if (appState.cart[itemId].qty <= 0) {
+                delete appState.cart[itemId];
+            }
+            renderMenuGrid();
+            updateFloatingCartVisibility();
+        }
+
+        function setItemNote(itemId, value) {
+            if (appState.cart[itemId]) {
+                appState.cart[itemId].note = value;
+            }
+        }
+
+        function computeCartSummary() {
+            let totalQty = 0;
+            let subtotal = 0;
+            const items = [];
+
+            Object.keys(appState.cart).forEach(id => {
+                const entry = appState.cart[id];
+                const menu = MENU_FLAT.find(m => m.id === id);
+                if (menu && entry && entry.qty > 0) {
+                    const lineTotal = menu.price * entry.qty;
+                    totalQty += entry.qty;
+                    subtotal += lineTotal;
+                    items.push({
+                        id: menu.id,
+                        name: menu.name,
+                        emoji: menu.emoji,
+                        price: menu.price,
+                        qty: entry.qty,
+                        note: (entry.note || '').trim(),
+                        lineTotal
+                    });
+                }
+            });
+
+            const tax = Math.round(subtotal * 0.1);
+            const grandTotal = subtotal + tax;
+            return { totalQty, subtotal, tax, grandTotal, items };
+        }
+
+        function updateFloatingCartVisibility() {
+            const bar = document.getElementById('floating-cart-bar');
+            if (!bar) return;
+            const { totalQty, grandTotal } = computeCartSummary();
+
+            if (appState.activeTab === 'customer' && appState.customerStage === 'menu' && totalQty > 0) {
+                bar.classList.remove('hidden');
+                setText('cart-badge-qty', String(totalQty));
+                setText('cart-badge-total', formatIDR(grandTotal));
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 8. REVIEW & PEMBAYARAN (JALUR A & JALUR B)
+        // =====================================================================
+        function goToReviewStage() {
+            const { totalQty, subtotal, tax, grandTotal, items } = computeCartSummary();
+            if (totalQty === 0) {
+                showToast('Pilih minimal satu menu terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const listEl = document.getElementById('review-items-list');
+            if (listEl) {
+                listEl.innerHTML = items.map(it => `
+                    <div class="py-3 flex items-start justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">${it.emoji} ${it.name} <span class="text-emerald-600">x${it.qty}</span></h4>
+                            <p class="text-xs text-slate-500">${formatIDR(it.price)} / item</p>
+                            ${it.note ? `<p class="text-xs text-amber-800 bg-amber-50 px-2 py-0.5 rounded mt-1 inline-block">Catatan: ${escapeHtmlAttr(it.note)}</p>` : ''}
+                        </div>
+                        <span class="font-bold text-sm text-slate-800">${formatIDR(it.lineTotal)}</span>
+                    </div>
+                `).join('');
+            }
+
+            setText('review-subtotal', formatIDR(subtotal));
+            setText('review-tax', formatIDR(tax));
+            setText('review-grand-total', formatIDR(grandTotal));
+            setCustomerStage('review');
+        }
+
+        function goToPaymentStage() {
+            const { grandTotal } = computeCartSummary();
+            if (grandTotal <= 0) {
+                showToast('Keranjang kosong.', 'warning');
+                return;
+            }
+
+            setText('payment-total-label', formatIDR(grandTotal));
+            setText('transfer-exact-nominal', formatIDR(grandTotal));
+            appState.selectedPayment = null;
+
+            const panelTf = document.getElementById('panel-method-transfer');
+            const panelCs = document.getElementById('panel-method-cashier');
+            if (panelTf) panelTf.classList.add('hidden');
+            if (panelCs) panelCs.classList.add('hidden');
+
+            const btnTf = document.getElementById('btn-method-transfer');
+            const btnCs = document.getElementById('btn-method-cashier');
+            if (btnTf) btnTf.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 transition-all bg-white';
+            if (btnCs) btnCs.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 transition-all bg-white';
+
+            setCustomerStage('payment');
+        }
+
+        function choosePaymentMethod(method) {
+            appState.selectedPayment = method;
+            const panelTf = document.getElementById('panel-method-transfer');
+            const panelCs = document.getElementById('panel-method-cashier');
+            const btnTf = document.getElementById('btn-method-transfer');
+            const btnCs = document.getElementById('btn-method-cashier');
+            const { grandTotal } = computeCartSummary();
+
+            if (method === 'transfer') {
+                if (panelTf) panelTf.classList.remove('hidden');
+                if (panelCs) panelCs.classList.add('hidden');
+                if (btnTf) btnTf.className = 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all';
+                if (btnCs) btnCs.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 transition-all bg-white';
+
+                const qrisCanvas = document.getElementById('qris-payment-canvas');
+                QRCodeEngine.drawToCanvas(qrisCanvas, `KANTIN-POJOK|MEJA-${appState.selectedTable}|TOTAL-${grandTotal}`);
+            } else {
+                if (panelCs) panelCs.classList.remove('hidden');
+                if (panelTf) panelTf.classList.add('hidden');
+                if (btnCs) btnCs.className = 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-50/40 transition-all';
+                if (btnTf) btnTf.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 transition-all bg-white';
+            }
+        }
+
+        function cancelTransferAndSwitchMethod() {
+            const proofEl = document.getElementById('transfer-proof-input');
+            if (proofEl) proofEl.value = '';
+            choosePaymentMethod('cashier');
+            showToast('Pembayaran transfer dibatalkan. Beralih ke Bayar di Kasir.', 'info');
+        }
+
+        function buildOrderRecord(paymentLabel, initialStatus) {
+            const { subtotal, tax, grandTotal, items } = computeCartSummary();
+            const nameInput = document.getElementById('customer-name-input');
+            const tableCode = appState.selectedTable || '01';
+            const typedName = nameInput ? nameInput.value.trim() : '';
+            const noteInput = document.getElementById('order-note-input');
+            const typedNote = (noteInput ? noteInput.value : '').trim();
+            const customerName = typedName || `Meja ${tableCode}`;
+            const currentTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            // Cari pesanan aktif yang belum selesai pada meja yang sama agar digabungkan menjadi satu
+            const existingOrder = findMergeTarget(tableCode);
+
+            if (existingOrder) {
+                const nextRound = (existingOrder.roundCount || 1) + 1;
+                existingOrder.roundCount = nextRound;
+                if (typedNote) {
+                    const tag = nextRound > 1 ? `Ronde ${nextRound}: ` : '';
+                    existingOrder.kitchenNote = [existingOrder.kitchenNote, tag + typedNote].filter(Boolean).join('\n');
+                }
+                existingOrder.time = currentTime;
+                if (typedName) {
+                    existingOrder.customerName = typedName;
+                }
+
+                // Gabungkan item baru ke daftar item yang sudah ada (samakan item jika menu & catatan identik)
+                items.forEach(newItem => {
+                    const taggedItem = {
+                        ...newItem,
+                        round: nextRound
+                    };
+                    const matchIdx = existingOrder.items.findIndex(
+                        existing =>
+                            existing.id === taggedItem.id &&
+                            (existing.note || '').trim().toLowerCase() === (taggedItem.note || '').trim().toLowerCase()
+                    );
+
+                    if (matchIdx >= 0) {
+                        existingOrder.items[matchIdx].qty += taggedItem.qty;
+                        existingOrder.items[matchIdx].lineTotal += taggedItem.lineTotal;
+                        if (!existingOrder.items[matchIdx].round) {
+                            existingOrder.items[matchIdx].round = nextRound;
+                        }
+                    } else {
+                        existingOrder.items.push(taggedItem);
+                    }
+                });
+
+                existingOrder.subtotal = (Number(existingOrder.subtotal) || 0) + subtotal;
+                existingOrder.tax = (Number(existingOrder.tax) || 0) + tax;
+                existingOrder.grandTotal = (Number(existingOrder.grandTotal) || 0) + grandTotal;
+
+                // Jika pesanan sebelumnya sudah lunas/diproses dan ronde tambahan dibayar di kasir, tandai ada tagihan tambahan
+                if (initialStatus === 'unpaid' && existingOrder.status !== 'unpaid') {
+                    existingOrder.hasUnpaidAddition = true;
+                    existingOrder.unpaidAdditionAmount = (Number(existingOrder.unpaidAdditionAmount) || 0) + grandTotal;
+                    existingOrder.paymentMethod = `${existingOrder.paymentMethod} + Bayar di Kasir (Tambahan)`;
+                } else if (initialStatus === 'paid') {
+                    if (existingOrder.status === 'unpaid') {
+                        existingOrder.status = 'paid';
+                        existingOrder.hasUnpaidAddition = false;
+                        existingOrder.unpaidAdditionAmount = 0;
+                    }
+                    if (!existingOrder.paymentMethod.includes(paymentLabel)) {
+                        existingOrder.paymentMethod = `${existingOrder.paymentMethod} & ${paymentLabel}`;
+                    }
+                } else if (initialStatus === 'unpaid' && existingOrder.status === 'unpaid') {
+                    existingOrder.unpaidAdditionAmount = (Number(existingOrder.unpaidAdditionAmount) || 0) + grandTotal;
+                }
+
+                return existingOrder;
+            }
+
+            const codeSuffix = Math.floor(1000 + Math.random() * 9000);
+            return {
+                id: `KP-${codeSuffix}`,
+                queueNo: nextQueueNumber(),
+                kitchenNote: typedNote,
+                createdAt: Date.now(),
+                table: tableCode,
+                customerName,
+                paymentMethod: paymentLabel,
+                status: initialStatus, // 'unpaid' | 'paid' | 'cooking' | 'serving' | 'completed'
+                roundCount: 1,
+                hasUnpaidAddition: initialStatus === 'unpaid',
+                unpaidAdditionAmount: initialStatus === 'unpaid' ? grandTotal : 0,
+                items: items.map(it => ({ ...it, round: 1 })),
+                subtotal,
+                tax,
+                grandTotal,
+                time: currentTime
+            };
+        }
+
+        function submitPaidTransferOrder() {
+            const { totalQty } = computeCartSummary();
+            if (totalQty === 0) {
+                showToast('Tidak ada item dalam pesanan.', 'warning');
+                return;
+            }
+
+            const proofEl = document.getElementById('transfer-proof-input');
+            const proofVal = proofEl ? proofEl.value.trim() : '';
+            const methodLabel = proofVal ? `Transfer / QRIS (${proofVal})` : 'Transfer / QRIS';
+
+            const wasMerged = !!findMergeTarget(appState.selectedTable || '01');
+            const order = buildOrderRecord(methodLabel, 'paid');
+            if (!appState.orders.includes(order)) {
+                appState.orders.unshift(order);
+            }
+            appState.activeOrderId = order.id;
+            appState.cart = {};
+            clearOrderNote();
+            if (proofEl) proofEl.value = '';
+
+            saveOrders();
+            renderMenuGrid();
+            setCustomerStage('tracking');
+            renderTrackingStage();
+            showToast(
+                wasMerged
+                    ? `Wah nambah lagi! 😋 Pesanan susulan Meja ${order.table} digabung ke ${order.id}, langsung meluncur ke dapur 🚀`
+                    : `Yeay, lunas! 🎉 Pesanan ${order.id} sudah masuk dapur. Koki lagi pemanasan 👨‍🍳🔥`,
+                'success'
+            );
+        }
+
+        function submitCashierPendingOrder() {
+            const { totalQty } = computeCartSummary();
+            if (totalQty === 0) {
+                showToast('Tidak ada item dalam pesanan.', 'warning');
+                return;
+            }
+
+            const wasMerged = !!findMergeTarget(appState.selectedTable || '01');
+            const order = buildOrderRecord('Bayar di Kasir', 'unpaid');
+            if (!appState.orders.includes(order)) {
+                appState.orders.unshift(order);
+            }
+            appState.activeOrderId = order.id;
+            appState.cart = {};
+            clearOrderNote();
+
+            saveOrders();
+            renderMenuGrid();
+            setCustomerStage('tracking');
+            renderTrackingStage();
+            showToast(
+                wasMerged
+                    ? `Nambah lagi nih! 😆 Pesanan Meja ${order.table} digabung ke ${order.id}. Mampir ke kasir ya 💸`
+                    : `Kode ${order.id} sudah terbit! 🎟️ Yuk ke kasir, dompet jangan ketinggalan 👛`,
+                'warning'
+            );
+        }
+
+        // =====================================================================
+        // 9. PELACAKAN STATUS PELANGGAN
+        // =====================================================================
+        function renderTrackingStage() {
+            const order = appState.orders.find(o => o.id === appState.activeOrderId);
+            if (!order) {
+                if (appState.activeOrderId) returnToMenuAfterOrder('Pesanan ini sudah dibatalkan atau dihapus 😢 Silakan pesan lagi ya!');
+                return;
+            }
+
+            const rounds = order.roundCount || 1;
+            const unpaidDue = order.status === 'unpaid'
+                ? order.grandTotal
+                : (order.hasUnpaidAddition ? (order.unpaidAdditionAmount || order.grandTotal) : 0);
+
+            setText('track-order-id', order.id);
+            setText('track-queue-no', fmtQueue(order.queueNo));
+            const ahead = queueAhead(order);
+            const queueInfo = {
+                unpaid: 'Bayar di kasir dulu ya, biar pesananmu masuk antrean 💸',
+                paid: ahead === 0 ? 'Kamu yang berikutnya! Koki sudah siap-siap 🥳' : `${ahead} pesanan di depanmu. Sabar ya, yang enak itu layak ditunggu ⏳😋`,
+                cooking: 'Wangi-wangi sudah tercium... pesananmu lagi dimasak 🔥🍳',
+                serving: 'Pelayan lagi jalan ke mejamu, lambaikan tangan 👋😄',
+                completed: 'Selesai! Terima kasih sudah makan di Kantin Pojok 💚'
+            };
+            setText('track-queue-info', queueInfo[order.status] || '');
+            const noteEl = document.getElementById('track-note');
+            if (noteEl) {
+                noteEl.textContent = order.kitchenNote ? `📝 Catatan untuk dapur: ${order.kitchenNote}` : '';
+                noteEl.classList.toggle('hidden', !order.kitchenNote);
+            }
+            setText('track-code-inline', order.id);
+            setText('track-table-text', `Meja ${order.table} (${order.customerName})`);
+            setText('track-payment-text', order.paymentMethod);
+            setText('track-grand-total', formatIDR(order.grandTotal));
+            setText('track-cashier-total', formatIDR(unpaidDue));
+            setText('track-batch-info', rounds > 1 ? `Digabung (${rounds} Ronde)` : '1 Ronde Pesanan');
+
+            const statusMeta = {
+                unpaid: { label: '⏳ Ditunggu kasir nih, jangan kabur ya 😜', cls: 'bg-amber-100 text-amber-800' },
+                paid: { label: '✅ Lunas! Pesanan masuk antrean dapur 🎉', cls: 'bg-emerald-100 text-emerald-800' },
+                cooking: { label: '🍳 Lagi dimasak dengan penuh cinta 👨‍🍳💖', cls: 'bg-blue-100 text-blue-800' },
+                serving: { label: '🛵 Meluncur ke mejamu, siap-siap ya 🤤', cls: 'bg-purple-100 text-purple-800' },
+                completed: { label: '😋 Selamat makan! Kenyang itu hak segala bangsa 🙌', cls: 'bg-slate-800 text-white' }
+            };
+
+            const meta = statusMeta[order.status] || statusMeta.unpaid;
+            const pill = document.getElementById('track-status-pill');
+            if (pill) {
+                pill.textContent = meta.label;
+                pill.className = `inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold mb-2 ${meta.cls}`;
+            }
+
+            const cashierBanner = document.getElementById('track-cashier-banner');
+            if (cashierBanner) {
+                if (order.status === 'unpaid' || order.hasUnpaidAddition) cashierBanner.classList.remove('hidden');
+                else cashierBanner.classList.add('hidden');
+            }
+
+            const moreBtn = document.getElementById('track-more-btn');
+            const returnHint = document.getElementById('track-return-hint');
+            if (order.status === 'completed') {
+                if (moreBtn) {
+                    moreBtn.textContent = '🍽️ Pesan Lagi Sekarang';
+                    moreBtn.onclick = () => returnToMenuAfterOrder();
+                }
+                if (returnHint) returnHint.classList.remove('hidden');
+                scheduleReturnToMenu();
+            } else {
+                cancelReturnTimer();
+                if (moreBtn) {
+                    moreBtn.textContent = '+ Mau nambah lagi? 😏';
+                    moreBtn.onclick = orderMoreSameTable;
+                }
+                if (returnHint) returnHint.classList.add('hidden');
+            }
+
+            const rankMap = { unpaid: 0, paid: 1, cooking: 2, serving: 3, completed: 4 };
+            const currentRank = rankMap[order.status] ?? 0;
+
+            const steps = [
+                { step: 1, title: '📥 Diterima Dapur' },
+                { step: 2, title: '🍳 Sedang Dimasak' },
+                { step: 3, title: '🛵 Diantar ke Meja' },
+                { step: 4, title: '😋 Selesai' }
+            ];
+
+            const stepsContainer = document.getElementById('track-steps-list');
+            if (stepsContainer) {
+                stepsContainer.innerHTML = steps.map(s => {
+                    const done = currentRank >= s.step;
+                    return `
+                        <div class="p-3 rounded-xl border ${done ? 'bg-emerald-50 border-emerald-200 text-emerald-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-400'}">
+                            ${done ? '✓' : '○'} ${s.step}. ${s.title}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const itemsContainer = document.getElementById('track-items-list');
+            if (itemsContainer) {
+                itemsContainer.innerHTML = order.items.map(it => `
+                    <div class="flex justify-between gap-2">
+                        <span>
+                            ${escapeHtmlAttr(it.name)} <strong>x${it.qty}</strong>
+                            ${rounds > 1 && it.round ? `<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded ml-1">Ronde ${it.round}</span>` : ''}
+                            ${it.note ? `<em class="text-slate-400">(${escapeHtmlAttr(it.note)})</em>` : ''}
+                        </span>
+                        <span class="font-semibold">${formatIDR(it.lineTotal)}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function cancelReturnTimer() {
+            if (appState.returnTimer) {
+                clearTimeout(appState.returnTimer);
+                appState.returnTimer = null;
+            }
+        }
+
+        // Setelah pesanan selesai, layar kembali ke menu agar pelanggan berikutnya bisa memesan
+        function scheduleReturnToMenu() {
+            if (appState.returnTimer) return;
+            let left = 10;
+            const tick = () => {
+                if (left <= 0) {
+                    returnToMenuAfterOrder();
+                    return;
+                }
+                setText('track-return-hint', `Kembali ke menu otomatis dalam ${left} detik ⏱️ Meja siap untuk pelanggan berikutnya 😄`);
+                left -= 1;
+                appState.returnTimer = setTimeout(tick, 1000);
+            };
+            tick();
+        }
+
+        function returnToMenuAfterOrder(message) {
+            cancelReturnTimer();
+            appState.activeOrderId = null;
+            appState.cart = {};
+            clearOrderNote();
+            const nameEl = document.getElementById('customer-name-input');
+            if (nameEl) nameEl.value = '';
+            renderMenuGrid();
+            if (appState.customerStage === 'tracking') setCustomerStage('menu');
+            showToast(typeof message === 'string' ? message : 'Meja siap dipakai lagi! 🍽️ Silakan pesan kalau mau nambah 😋', 'success');
+        }
+
+        function orderMoreSameTable() {
+            renderMenuGrid();
+            setCustomerStage('menu');
+        }
+
+        // =====================================================================
+        // 10. MANAJEMEN QR CODE MEJA (01 - 12 + KUSTOM)
+        // =====================================================================
+        const TABLES_KEY = 'kantin_pojok_tables_v1';
+        const DEFAULT_TABLE_COUNT = 12;
+
+        function sortTableList(list) {
+            return Array.from(new Set(list)).sort((a, b) => {
+                const an = /^\d+$/.test(a), bn = /^\d+$/.test(b);
+                if (an && bn) return Number(a) - Number(b);
+                if (an) return -1;
+                if (bn) return 1;
+                return a.localeCompare(b);
+            });
+        }
+
+        function getTables() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(TABLES_KEY));
+                if (Array.isArray(raw) && raw.length > 0) {
+                    const clean = raw.map(t => formatTableNumber(t)).filter(t => /^[A-Za-z0-9-]{1,12}$/.test(t));
+                    if (clean.length > 0) return sortTableList(clean);
+                }
+            } catch (err) { /* pakai bawaan */ }
+            return Array.from({ length: DEFAULT_TABLE_COUNT }, (_, i) => String(i + 1).padStart(2, '0'));
+        }
+
+        function saveTables(list) {
+            try { localStorage.setItem(TABLES_KEY, JSON.stringify(sortTableList(list))); } catch (err) { /* abaikan */ }
+        }
+
+        const isKnownTable = t => getTables().includes(formatTableNumber(t));
+
+        function buildPresetTableButtons() {
+            const tables = getTables();
+
+            const container = document.getElementById('qr-preset-buttons');
+            if (container) {
+                container.innerHTML = tables.map(num => `
+                    <button type="button" onclick="updateTableQRPreview('${num}')" data-qr-num="${num}" class="qr-num-btn py-2 rounded-xl text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:border-emerald-500 truncate px-1">
+                        ${num}
+                    </button>`).join('');
+            }
+
+            const selectEl = document.getElementById('select-table-manual');
+            if (selectEl) {
+                const prev = selectEl.value;
+                selectEl.innerHTML = tables.map(num => `<option value="${num}">Meja ${num}</option>`).join('');
+                if (tables.includes(prev)) selectEl.value = prev;
+            }
+
+            setText('qr-table-count-label', `Daftar Meja (${tables.length} meja)`);
+            setText('btn-print-all-label', `🖨️ Cetak Semua QR Meja (${tables.length})`);
+        }
+
+        function addTable() {
+            const input = document.getElementById('new-table-input');
+            const tables = getTables();
+            let val = input ? input.value.trim() : '';
+            if (!val) {
+                const nums = tables.filter(t => /^\d+$/.test(t)).map(Number);
+                val = String((nums.length ? Math.max(...nums) : 0) + 1);
+            }
+            val = formatTableNumber(val);
+            if (!/^[A-Za-z0-9-]{1,12}$/.test(val)) {
+                showToast('Nama meja hanya boleh huruf, angka, atau tanda minus (maks. 12 karakter).', 'warning');
+                return;
+            }
+            if (tables.includes(val)) {
+                showToast(`Meja ${val} sudah ada.`, 'warning');
+                return;
+            }
+            saveTables([...tables, val]);
+            if (input) input.value = '';
+            buildPresetTableButtons();
+            updateTableQRPreview(val);
+            showToast(`Meja ${val} ditambahkan. Cetak QR-nya lalu tempel di meja.`, 'success');
+        }
+
+        let removeTableArmed = null;
+        let removeTableTimer = null;
+        function resetRemoveButton() {
+            removeTableArmed = null;
+            clearTimeout(removeTableTimer);
+            const btn = document.getElementById('btn-remove-table');
+            if (btn) btn.textContent = '🗑️ Hapus Meja Terpilih';
+        }
+
+        function removeSelectedTable() {
+            const target = formatTableNumber(appState.qrTable || '');
+            const tables = getTables();
+            if (tables.length <= 1) {
+                showToast('Minimal harus ada satu meja.', 'warning');
+                return;
+            }
+            if (appState.orders.some(o => o.table === target && o.status !== 'completed')) {
+                showToast(`Meja ${target} masih punya pesanan aktif, selesaikan dulu sebelum dihapus.`, 'warning');
+                return;
+            }
+            const btn = document.getElementById('btn-remove-table');
+            if (removeTableArmed !== target) {
+                removeTableArmed = target;
+                if (btn) btn.textContent = `Yakin hapus Meja ${target}? Tekan lagi`;
+                clearTimeout(removeTableTimer);
+                removeTableTimer = setTimeout(resetRemoveButton, 4000);
+                return;
+            }
+            resetRemoveButton();
+            const rest = tables.filter(t => t !== target);
+            saveTables(rest);
+            buildPresetTableButtons();
+            updateTableQRPreview(rest[0]);
+            showToast(`Meja ${target} dihapus.`, 'success');
+        }
+
+        function updateTableQRPreview(tableVal) {
+            let clean = formatTableNumber(tableVal || '');
+            if (!isKnownTable(clean)) clean = getTables()[0];
+            if (removeTableArmed && removeTableArmed !== clean) resetRemoveButton();
+            appState.qrTable = clean;
+            const uniqueCode = getTableUniqueCode(clean);
+
+            document.querySelectorAll('.qr-num-btn').forEach(btn => {
+                if (btn.dataset.qrNum === clean) {
+                    btn.className = 'qr-num-btn py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-600 text-white border-emerald-600 shadow-sm';
+                } else {
+                    btn.className = 'qr-num-btn py-2 rounded-xl text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:border-emerald-500';
+                }
+            });
+            setText('qr-unique-token-label', `ID QR Unik: ${uniqueCode}`);
+            setText('qr-card-table-title', `MEJA ${clean}`);
+            setText('qr-card-unique-id', uniqueCode);
+
+            const canvas = document.getElementById('table-qr-canvas');
+            QRCodeEngine.drawToCanvas(canvas, buildUniqueTableURL(clean));
+        }
+
+        function downloadTableQRPng() {
+            try {
+                const table = appState.qrTable;
+                const qr = document.createElement('canvas');
+                qr.width = 640;
+                qr.height = 640;
+                QRCodeEngine.drawToCanvas(qr, buildUniqueTableURL(table));
+
+                const W = 800, H = 1000;
+                const card = document.createElement('canvas');
+                card.width = W;
+                card.height = H;
+                const x = card.getContext('2d');
+                x.fillStyle = '#ffffff';
+                x.fillRect(0, 0, W, H);
+                x.strokeStyle = '#2a1a12';
+                x.lineWidth = 8;
+                x.strokeRect(20, 20, W - 40, H - 40);
+                x.textAlign = 'center';
+                x.fillStyle = '#8a4f2a';
+                x.font = 'bold 36px sans-serif';
+                x.fillText('SCAN & PESAN', W / 2, 100);
+                x.fillStyle = '#2a1a12';
+                x.font = 'bold 64px sans-serif';
+                x.fillText('Kantin Pojok', W / 2, 180);
+                x.drawImage(qr, 80, 215, 640, 640);
+                x.fillRect(200, 880, 400, 90);
+                x.fillStyle = '#ffffff';
+                x.font = 'bold 52px sans-serif';
+                x.fillText(`MEJA ${table}`, W / 2, 945);
+
+                const link = document.createElement('a');
+                link.href = card.toDataURL('image/png');
+                link.download = `QR-Kantin-Pojok-Meja-${table}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`Kartu QR Meja ${table} diunduh.`, 'success');
+            } catch (err) {
+                showToast('Gagal mengunduh kartu QR.', 'error');
+            }
+        }
+
+        // Cetak satu kartu (pratinjau) atau semua meja terdaftar dalam lembar A4
+        function printTableCards(mode) {
+            if (mode === 'all') {
+                const sheet = document.getElementById('print-sheet');
+                sheet.innerHTML = '';
+                for (const t of getTables()) {
+                    const card = document.createElement('div');
+                    card.className = 'print-card';
+                    card.innerHTML = `<span class="pc-badge">SCAN & PESAN</span><div class="pc-brand">Kantin <span>Pojok</span></div><canvas width="360" height="360"></canvas><div class="pc-table"><small>NOMOR MEJA</small><b>MEJA ${t}</b></div><p>Arahkan kamera HP ke kode ini</p>`;
+                    sheet.appendChild(card);
+                    QRCodeEngine.drawToCanvas(card.querySelector('canvas'), buildUniqueTableURL(t));
+                }
+            }
+            document.body.dataset.print = mode;
+            setTimeout(() => window.print(), 150);
+        }
+        window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
+
+        function openSelectedTableAsCustomer() {
+            const targetTable = formatTableNumber(appState.qrTable || '01');
+            appState.selectedTable = targetTable;
+            appState.lockedByQR = true;
+
+            const selectEl = document.getElementById('select-table-manual');
+            if (selectEl) selectEl.value = targetTable;
+
+            try {
+                const tableUrl = buildUniqueTableURL(targetTable);
+                window.history.replaceState({}, '', tableUrl);
+            } catch (err) {
+                // Abaikan jika lingkungan membatasi replaceState
+            }
+
+            applyTableLockUI(true);
+            switchMainTab('customer');
+            setCustomerStage('menu');
+            showToast(`Membuka menu Meja ${targetTable} (Terkunci).`, 'success');
+        }
+
+        // =====================================================================
+        // 11. PANEL KASIR & DAPUR
+        // =====================================================================
+        function noteHtml(ord) {
+            return ord.kitchenNote
+                ? `<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 text-xs font-semibold whitespace-pre-line">📝 Catatan: ${escapeHtmlAttr(ord.kitchenNote)}</div>`
+                : '';
+        }
+
+        function clearOrderNote() {
+            const el = document.getElementById('order-note-input');
+            if (el) el.value = '';
+        }
+
+        function addNoteChip(text) {
+            const el = document.getElementById('order-note-input');
+            if (!el) return;
+            const current = el.value.trim();
+            if (current.toLowerCase().includes(text.toLowerCase())) return;
+            el.value = current ? `${current}, ${text}` : text;
+        }
+
+        function itemsHtml(ord) {
+            const rounds = ord.roundCount || 1;
+            return ord.items.map(i => `<div><strong>${i.qty}x</strong> ${escapeHtmlAttr(i.name)}${rounds > 1 && i.round ? ` <span class="text-[10px] text-slate-400">(Ronde ${i.round})</span>` : ''}${i.note ? ` <span class="text-amber-700 font-medium">[${escapeHtmlAttr(i.note)}]</span>` : ''}</div>`).join('');
+        }
+
+        function renderStaffQueues() {
+            const sorted = [...appState.orders].sort(byQueueOrder);
+            const unpaid = sorted.filter(o => o.status === 'unpaid' || o.hasUnpaidAddition);
+            const waiting = sorted.filter(o => o.status === 'paid');
+            const cooking = sorted.filter(o => o.status === 'cooking');
+            const serving = sorted.filter(o => o.status === 'serving');
+            const active = sorted.filter(o => o.status !== 'unpaid' && o.status !== 'completed');
+            const finished = sorted.filter(o => o.status === 'completed').reverse();
+
+            setText('count-cashier-queue', String(unpaid.length));
+            setText('count-kitchen-queue', String(active.length));
+
+            const openCount = appState.orders.filter(o => o.status !== 'completed').length;
+            const navBadge = document.getElementById('kitchen-badge-count');
+            if (navBadge) {
+                navBadge.textContent = String(openCount);
+                navBadge.classList.toggle('hidden', openCount === 0);
+            }
+
+            const statsEl = document.getElementById('queue-stats');
+            if (statsEl) {
+                const tiles = [
+                    ['Menunggu bayar', unpaid.length, 'text-amber-700 bg-amber-50 border-amber-200'],
+                    ['Antre di dapur', waiting.length, 'text-emerald-700 bg-emerald-50 border-emerald-200'],
+                    ['Sedang dimasak', cooking.length, 'text-blue-700 bg-blue-50 border-blue-200'],
+                    ['Sedang diantar', serving.length, 'text-purple-700 bg-purple-50 border-purple-200']
+                ];
+                statsEl.innerHTML = tiles.map(([label, n, cls]) => `
+                    <div class="rounded-2xl border p-3 ${cls}">
+                        <p class="text-2xl font-extrabold leading-none">${n}</p>
+                        <p class="text-xs font-medium mt-1">${label}</p>
+                    </div>`).join('');
+            }
+
+            const cashierEl = document.getElementById('cashier-queue-list');
+            if (cashierEl) {
+                cashierEl.innerHTML = unpaid.length === 0
+                    ? '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-400">Kasir sepi, lagi ngopi dulu ☕😴</div>'
+                    : unpaid.map(ord => {
+                        const due = ord.status === 'unpaid' ? ord.grandTotal : (ord.unpaidAdditionAmount || ord.grandTotal);
+                        const id = escapeHtmlAttr(ord.id);
+                        return `
+                        <div class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-amber-500 p-4 shadow-sm space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="bg-slate-900 text-white text-sm font-extrabold px-2.5 py-1 rounded-lg">${fmtQueue(ord.queueNo)}</span>
+                                        <span class="font-bold text-sm text-slate-900">Meja ${escapeHtmlAttr(ord.table)}</span>
+                                        <span class="text-xs text-slate-400">${id}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">${escapeHtmlAttr(ord.customerName)} • ${escapeHtmlAttr(ord.time)}</p>
+                                </div>
+                                <span class="font-extrabold text-sm text-amber-600">${formatIDR(due)}</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-2.5 text-xs space-y-1 text-slate-700">${itemsHtml(ord)}</div>
+                            ${noteHtml(ord)}
+                            <div class="flex gap-2">
+                                <button type="button" onclick="confirmCashierOrderPaid('${id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">✓ Konfirmasi Lunas</button>
+                                <button type="button" onclick="cancelOrderById('${id}')" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Batal</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+            }
+
+            const kitchenEl = document.getElementById('kitchen-queue-list');
+            if (kitchenEl) {
+                const cfgMap = {
+                    paid: { label: 'Antre', cls: 'bg-emerald-100 text-emerald-800', border: 'border-l-emerald-500' },
+                    cooking: { label: 'Sedang Dimasak', cls: 'bg-blue-100 text-blue-800', border: 'border-l-blue-500' },
+                    serving: { label: 'Diantar ke Meja', cls: 'bg-purple-100 text-purple-800', border: 'border-l-purple-500' },
+                    completed: { label: 'Selesai', cls: 'bg-slate-200 text-slate-700', border: 'border-l-slate-400' }
+                };
+                const list = [...active, ...finished];
+                kitchenEl.innerHTML = list.length === 0
+                    ? '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-400">Dapur adem, koki rebahan dulu 😎🍳</div>'
+                    : list.map(ord => {
+                        const cfg = cfgMap[ord.status] || cfgMap.paid;
+                        const id = escapeHtmlAttr(ord.id);
+                        const waitIdx = waiting.indexOf(ord);
+                        const isNext = waitIdx === 0;
+                        let position = '';
+                        let actionBtn = '';
+
+                        if (ord.status === 'paid') {
+                            position = isNext
+                                ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">Giliran berikutnya 🥇</span>'
+                                : `<span class="text-[11px] font-semibold text-slate-500">Antrean ke-${waitIdx + 1}</span>`;
+                            actionBtn = isNext
+                                ? `<button type="button" onclick="updateOrderStatus('${id}', 'cooking')" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs">🍳 Mulai Siapkan</button>`
+                                : `<button type="button" disabled class="w-full py-2.5 px-3 rounded-xl bg-slate-100 text-slate-400 font-semibold text-xs cursor-not-allowed">Menunggu giliran ⏳</button>`;
+                        } else if (ord.status === 'cooking') {
+                            actionBtn = `<button type="button" onclick="updateOrderStatus('${id}', 'serving')" class="w-full py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs">🍽️ Antar ke Meja ${escapeHtmlAttr(ord.table)}</button>`;
+                        } else if (ord.status === 'serving') {
+                            actionBtn = `<button type="button" onclick="updateOrderStatus('${id}', 'completed')" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">✓ Tandai Selesai</button>`;
+                        } else {
+                            actionBtn = '<div class="text-center text-xs font-semibold text-slate-400 py-1">Pesanan sudah selesai</div>';
+                        }
+
+                        return `
+                        <div class="bg-white rounded-2xl border border-slate-200 border-l-4 ${cfg.border} p-4 shadow-sm space-y-3 ${ord.status === 'completed' ? 'opacity-70' : ''}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="bg-slate-900 text-white text-sm font-extrabold px-2.5 py-1 rounded-lg">${fmtQueue(ord.queueNo)}</span>
+                                        <span class="font-bold text-sm text-slate-900">Meja ${escapeHtmlAttr(ord.table)}</span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cfg.cls}">${cfg.label}</span>
+                                        ${position}
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">${escapeHtmlAttr(ord.customerName)} • ${escapeHtmlAttr(ord.time)} • ${id}</p>
+                                </div>
+                                <span class="font-bold text-xs text-slate-700">${formatIDR(ord.grandTotal)}</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1.5 text-slate-800">${itemsHtml(ord)}</div>
+                            ${noteHtml(ord)}
+                            ${actionBtn}
+                        </div>`;
+                    }).join('');
+            }
+        }
+
+        function confirmCashierOrderPaid(orderId) {
+            const target = appState.orders.find(o => o.id === orderId);
+            if (!target) return;
+            target.hasUnpaidAddition = false;
+            target.unpaidAdditionAmount = 0;
+            if (target.status === 'unpaid') {
+                target.status = 'paid';
+            }
+            saveOrders();
+            showToast(`Cuan masuk! 💰 ${orderId} lunas, pesanan masuk antrean dapur 🍳`, 'success');
+        }
+
+        function updateOrderStatus(orderId, nextStatus) {
+            const target = appState.orders.find(o => o.id === orderId);
+            if (!target) return;
+            if (nextStatus === 'cooking') {
+                const head = appState.orders.filter(o => o.status === 'paid').sort(byQueueOrder)[0];
+                if (head && head.id !== orderId) {
+                    showToast(`Eits, sabar! ✋ Dahulukan ${fmtQueue(head.queueNo)} (Meja ${head.table}), antre itu indah 😇`, 'warning');
+                    return;
+                }
+            }
+            target.status = nextStatus;
+            saveOrders();
+
+            const msgMap = {
+                paid: `Cuan masuk! 💰 ${orderId} lunas, pesanan masuk antrean dapur 🍳`,
+                cooking: `Api menyala! 🔥 ${orderId} mulai dimasak 👨‍🍳`,
+                serving: `${orderId} berangkat ke Meja ${target.table} 🛵💨`,
+                completed: `${orderId} selesai! 🎉 Perut Meja ${target.table} kenyang bahagia 😋`
+            };
+            showToast(msgMap[nextStatus] || 'Status pesanan diperbarui.', 'success');
+        }
+
+        function cancelOrderById(orderId) {
+            appState.orders = appState.orders.filter(o => o.id !== orderId);
+            saveOrders();
+            showToast(`Pesanan ${orderId} dibatalkan 😢 sampai jumpa lagi!`, 'info');
+        }
+
+        function clearFinishedOrders() {
+            const before = appState.orders.length;
+            appState.orders = appState.orders.filter(o => o.status !== 'completed');
+            if (appState.orders.length === before) {
+                showToast('Tidak ada pesanan selesai untuk dibersihkan.', 'info');
+                return;
+            }
+            saveOrders();
+            showToast('Piring-piring sudah dicuci bersih! 🧽✨', 'success');
+        }
+    </script>
+</body>
+</html>
